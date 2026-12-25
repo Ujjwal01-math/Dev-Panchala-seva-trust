@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Dev Panchala Sewa Trust Logo">
+  <defs>
+    <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="skySun" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="115" fill="url(#goldRing)"/>
+  <circle cx="120" cy="120" r="106" fill="#0D47A1"/>
+  <path d="M 16 125 A 104 104 0 0 0 224 125 L 192 125 A 72 72 0 0 1 48 125 Z" fill="#EA580C"/>
+  <circle cx="120" cy="120" r="76" fill="url(#skySun)" stroke="#D97706" stroke-width="3"/>
+  <!-- Sun rays -->
+  <g stroke="#F59E0B" stroke-width="2" opacity="0.55">
+    <line x1="120" y1="50" x2="120" y2="95"/>
+    <line x1="80" y1="62" x2="104" y2="100"/>
+    <line x1="160" y1="62" x2="136" y2="100"/>
+    <line x1="58" y1="90" x2="96" y2="110"/>
+    <line x1="182" y1="90" x2="144" y2="110"/>
+  </g>
+  <!-- Himalayan Trees -->
+  <g fill="#15803D">
+    <polygon points="62,126 74,98 86,126"/>
+    <polygon points="78,128 90,104 102,128"/>
+    <polygon points="154,126 166,98 178,126"/>
+    <polygon points="138,128 150,104 162,128"/>
+  </g>
+  <!-- Open Book & Flame -->
+  <path d="M 85 135 Q 103 128 120 138 Q 137 128 155 135 L 155 154 Q 137 147 120 156 Q 103 147 85 154 Z" fill="#FFFFFF" stroke="#0D47A1" stroke-width="2.5"/>
+  <path d="M 120 112 C 125 120 124 129 120 132 C 116 129 115 120 120 112 Z" fill="#EA580C"/>
+  <!-- Caring Hands -->
+  <path d="M 74 148 C 82 164 103 166 118 172 C 102 174 78 168 68 152 Z" fill="#0D47A1"/>
+  <path d="M 166 148 C 158 164 137 166 122 172 C 138 174 162 168 172 152 Z" fill="#0D47A1"/>
+  <!-- Top & Bottom Text -->
+  <text x="120" y="39" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="13.5" font-weight="bold" letter-spacing="0.8">DEV PANCHALA SEWA TRUST</text>
+  <text x="120" y="54" text-anchor="middle" fill="#FDE047" font-family="Arial, sans-serif" font-size="11" font-weight="bold" letter-spacing="1.5">J&amp;K</text>
+  <text x="120" y="212" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">शिक्षा • पर्यावरण • सामाजिक</text>
+</svg>

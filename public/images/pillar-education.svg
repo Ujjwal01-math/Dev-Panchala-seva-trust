@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Shiksha Education Program">
+  <defs>
+    <linearGradient id="eduBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#eduBg)"/>
+  <circle cx="660" cy="110" r="130" fill="#93C5FD" opacity="0.35"/>
+  <circle cx="140" cy="400" r="100" fill="#FDBA74" opacity="0.35"/>
+  <g transform="translate(220,120)">
+    <rect x="30" y="60" width="300" height="190" rx="20" fill="#0D47A1"/>
+    <path d="M 60 90 Q 120 70 180 98 Q 240 70 300 90 L 300 220 Q 240 200 180 228 Q 120 200 60 220 Z" fill="#FFFFFF"/>
+    <line x1="180" y1="98" x2="180" y2="228" stroke="#93C5FD" stroke-width="4"/>
+    <circle cx="180" cy="36" r="24" fill="#EA580C"/>
+    <path d="M 150 265 H 210" stroke="#F59E0B" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

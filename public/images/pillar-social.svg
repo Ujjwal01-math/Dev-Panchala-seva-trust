@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Samajik Gatividhiyan Social Welfare">
+  <defs>
+    <linearGradient id="socBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#socBg)"/>
+  <circle cx="150" cy="120" r="110" fill="#FED7AA" opacity="0.5"/>
+  <circle cx="650" cy="390" r="120" fill="#BFDBFE" opacity="0.5"/>
+  <g transform="translate(260,115)">
+    <path d="M 140 245 C 40 185 15 115 55 70 C 90 30 135 65 140 88 C 145 65 190 30 225 70 C 265 115 240 185 140 245 Z" fill="#EA580C"/>
+    <circle cx="90" cy="215" r="24" fill="#0D47A1"/>
+    <circle cx="190" cy="215" r="24" fill="#15803D"/>
+    <circle cx="140" cy="235" r="28" fill="#F59E0B"/>
+  </g>
+</svg>

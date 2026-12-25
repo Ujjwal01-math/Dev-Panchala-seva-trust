@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Trust Leadership Emblem">
+  <defs>
+    <linearGradient id="leadBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D47A1"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="40" fill="url(#leadBg)"/>
+  <circle cx="300" cy="220" r="95" fill="#FDE68A" opacity="0.2"/>
+  <circle cx="300" cy="220" r="70" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M 150 470 C 150 370 215 330 300 330 C 385 330 450 370 450 470 Z" fill="#FFFFFF" opacity="0.92"/>
+  <path d="M 245 470 L 300 370 L 355 470 Z" fill="#EA580C"/>
+</svg>

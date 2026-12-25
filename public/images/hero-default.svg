@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Himalayan Community Impact Banner">
+  <defs>
+    <linearGradient id="bgSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B2B6B"/>
+      <stop offset="55%" stop-color="#0D47A1"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bgSky)"/>
+  <circle cx="930" cy="220" r="190" fill="url(#sunGlow)"/>
+  <circle cx="930" cy="220" r="95" fill="#FDE047" opacity="0.22"/>
+  <!-- Mountain silhouettes -->
+  <path d="M 0 540 L 190 360 L 350 470 L 560 280 L 790 460 L 980 310 L 1200 490 L 1200 720 L 0 720 Z" fill="#0A2351" opacity="0.55"/>
+  <path d="M 0 610 L 240 450 L 470 570 L 720 390 L 960 540 L 1200 440 L 1200 720 L 0 720 Z" fill="#06193B" opacity="0.72"/>
+  <!-- Stylized pine trees -->
+  <g fill="#15803D" opacity="0.75">
+    <polygon points="110,640 140,550 170,640"/>
+    <polygon points="160,655 188,575 216,655"/>
+    <polygon points="1010,645 1045,535 1080,645"/>
+    <polygon points="1075,660 1105,570 1135,660"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Paryavaran Environment Program">
+  <defs>
+    <linearGradient id="envBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#envBg)"/>
+  <circle cx="640" cy="115" r="95" fill="#FDE68A" opacity="0.7"/>
+  <path d="M 0 380 Q 250 300 460 370 T 800 350 L 800 500 L 0 500 Z" fill="#15803D" opacity="0.22"/>
+  <g fill="#15803D">
+    <polygon points="240,360 300,190 360,360"/>
+    <polygon points="340,375 415,150 490,375"/>
+    <polygon points="465,365 525,215 585,365"/>
+  </g>
+  <rect x="405" y="365" width="20" height="55" rx="4" fill="#78350F"/>
+  <rect x="292" y="355" width="16" height="45" rx="4" fill="#78350F"/>
+</svg>

@@ -1,0 +1,145 @@
+{
+  "ngo_name": "Dev Panchala Sewa Trust",
+  "regional_name": "J&K • शिक्षा • पर्यावरण • सामाजिक गतिविधियाँ",
+  "tagline": "Empowering Jammu & Kashmir through Education, Environment & Social Welfare",
+  "registration_info": "Registered Non-Profit Charitable Trust • Jammu & Kashmir, India",
+  "logo_url": "/images/logo.svg",
+  "theme": {
+    "preset": "dev-panchala",
+    "primary_color": "#0D47A1",
+    "secondary_color": "#EA580C",
+    "accent_color": "#15803D",
+    "surface_color": "#FFFDF9",
+    "text_color": "#0F172A",
+    "font_style": "modern"
+  },
+  "hero_badge": "Serving Communities Across Jammu & Kashmir",
+  "hero_title": "Building Brighter Futures Through Education, Green Action & Community Care",
+  "description": "Dev Panchala Sewa Trust works at the grassroots to expand access to quality schooling, protect Himalayan ecosystems, and uplift vulnerable families.",
+  "hero_image": "/images/hero-default.svg",
+  "hero_primary_cta": "Support Our Mission",
+  "hero_secondary_cta": "Explore Programs",
+  "about_title": "Grassroots Service Rooted in Compassion & Transparency",
+  "about_description": "Inspired by sustainable community development models across India, Dev Panchala Sewa Trust unites educators, environmental volunteers, and local changemakers in Jammu & Kashmir to deliver measurable impact with full accountability.",
+  "founder_name": "Dev Panchala Leadership",
+  "founder_role": "Board of Trustees, J&K",
+  "founder_quote": "True service begins when every child learns with dignity, every hillside thrives with trees, and every family stands supported in times of need.",
+  "founder_image": "/images/founder-default.svg",
+  "contact_email": "contact@devpanchalatrust.org",
+  "contact_phone": "+91 98765 43210",
+  "whatsapp_number": "919876543210",
+  "address": "Dev Panchala Sewa Trust Bhawan, Jammu & Kashmir, India",
+  "footer_copyright": "© 2026 Dev Panchala Sewa Trust (J&K). All Rights Reserved.",
+  "facebook_url": "https://facebook.com",
+  "instagram_url": "https://instagram.com",
+  "youtube_url": "https://youtube.com",
+  "linkedin_url": "https://linkedin.com",
+  "impact_stats": [
+    {
+      "label": "Lives Touched Across J&K",
+      "value": "25,000",
+      "suffix": "+",
+      "icon_name": "Users"
+    },
+    {
+      "label": "Students Supported (Shiksha)",
+      "value": "4,200",
+      "suffix": "+",
+      "icon_name": "GraduationCap"
+    },
+    {
+      "label": "Native Trees Planted",
+      "value": "18,500",
+      "suffix": "+",
+      "icon_name": "Sprout"
+    },
+    {
+      "label": "Community & Health Drives",
+      "value": "140",
+      "suffix": "+",
+      "icon_name": "Heart"
+    }
+  ],
+  "programs": [
+    {
+      "slug": "shiksha-education",
+      "title": "Shiksha (Education)",
+      "hindi_title": "शिक्षा",
+      "category": "Education",
+      "short_desc": "Learning centers, school kits, digital literacy, and scholarships for underserved children across J&K.",
+      "full_desc": "Our Shiksha initiative bridges learning gaps in rural and semi-urban communities by providing evening study centers, textbooks, school uniforms, digital tablets, and mentorship for first-generation learners.",
+      "image": "/images/pillar-education.svg",
+      "icon_name": "BookOpen",
+      "is_active": true
+    },
+    {
+      "slug": "paryavaran-environment",
+      "title": "Paryavaran (Environment)",
+      "hindi_title": "पर्यावरण",
+      "category": "Environment",
+      "short_desc": "Native tree plantation drives, mountain watershed conservation, and plastic-free village campaigns.",
+      "full_desc": "Paryavaran mobilizes youth and local panchayats to plant native Himalayan saplings, clean local springs, organize zero-waste community drives, and promote sustainable climate resilience.",
+      "image": "/images/pillar-environment.svg",
+      "icon_name": "Trees",
+      "is_active": true
+    },
+    {
+      "slug": "samajik-gatividhiyan-social",
+      "title": "Samajik Gatividhiyan (Social Welfare)",
+      "hindi_title": "सामाजिक गतिविधियाँ",
+      "category": "Social Activities",
+      "short_desc": "Health camps, winter relief kits, women empowerment workshops, and community aid drives.",
+      "full_desc": "Our social outreach brings medical checkups, blood donation camps, nutrition kits, skill-building workshops for women, and emergency relief directly to families who need support most.",
+      "image": "/images/pillar-social.svg",
+      "icon_name": "HeartHandshake",
+      "is_active": true
+    }
+  ],
+  "gallery_images": [
+    {
+      "title": "Shiksha Learning & Book Distribution Drive",
+      "category": "education",
+      "image": "/images/pillar-education.svg",
+      "alt_text": "Students receiving study kits under Shiksha program",
+      "date": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "title": "Paryavaran Himalayan Plantation Campaign",
+      "category": "environment",
+      "image": "/images/pillar-environment.svg",
+      "alt_text": "Volunteers planting native pine saplings",
+      "date": "2026-12-05T10:00:00.000Z"
+    },
+    {
+      "title": "Community Health & Social Support Camp",
+      "category": "social",
+      "image": "/images/pillar-social.svg",
+      "alt_text": "Community outreach and social welfare camp",
+      "date": "2026-12-10T10:00:00.000Z"
+    }
+  ],
+  "stories": [
+    {
+      "slug": "winter-shiksha-kit-distribution-jammu",
+      "title": "Winter Shiksha Kit Distribution Reaches 500+ Rural Students",
+      "category": "Education",
+      "excerpt": "Volunteers distributed warm uniforms, notebooks, and solar study lamps across 12 village learning centers.",
+      "content": "With winter temperatures dropping across Jammu & Kashmir, Dev Panchala Sewa Trust volunteers completed a multi-village distribution drive equipping more than 500 students with warm sweaters, solar study lamps, and complete stationery kits so learning never pauses.",
+      "cover_image": "/images/pillar-education.svg",
+      "author_name": "Education Desk",
+      "published_at": "2026-12-08T10:00:00.000Z",
+      "is_published": true
+    },
+    {
+      "slug": "paryavaran-green-drive-2000-saplings",
+      "title": "Paryavaran Green Drive: 2,000 Native Saplings Planted With Youth Volunteers",
+      "category": "Environment",
+      "excerpt": "Students, teachers, and local residents joined hands to restore hillside green cover and protect local water sources.",
+      "content": "Under the Paryavaran initiative, over 350 youth volunteers planted 2,000 native deodar and fruit-bearing saplings while installing protective tree guards and adopting watering schedules for the first two years.",
+      "cover_image": "/images/pillar-environment.svg",
+      "author_name": "Environment Wing",
+      "published_at": "2026-12-10T10:00:00.000Z",
+      "is_published": true
+    }
+  ]
+}

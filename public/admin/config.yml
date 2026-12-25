@@ -1,0 +1,124 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+collections:
+  - name: "site_content"
+    label: "Site Content & Settings"
+    files:
+      - name: "site_settings"
+        label: "Site Settings"
+        file: "src/data/site-settings.json"
+        format: "json"
+        fields:
+          - { label: "NGO Name", name: "ngo_name", widget: "string" }
+          - { label: "Regional Name / Pillars", name: "regional_name", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "Registration Info", name: "registration_info", widget: "string" }
+          - { label: "Logo Image", name: "logo_url", widget: "image" }
+
+          - label: "Theme & Appearance"
+            name: "theme"
+            widget: "object"
+            fields:
+              - label: "Theme Preset"
+                name: "preset"
+                widget: "select"
+                options: ["dev-panchala", "ladli-magenta", "seva-forest", "himalayan-teal"]
+                default: "dev-panchala"
+              - { label: "Primary Color (Hex)", name: "primary_color", widget: "string", default: "#0D47A1" }
+              - { label: "Secondary CTA Color (Hex)", name: "secondary_color", widget: "string", default: "#EA580C" }
+              - { label: "Accent Color (Hex)", name: "accent_color", widget: "string", default: "#15803D" }
+              - { label: "Background Surface Color (Hex)", name: "surface_color", widget: "string", default: "#FFFDF9" }
+              - { label: "Body Text Color (Hex)", name: "text_color", widget: "string", default: "#0F172A" }
+              - label: "Font Style"
+                name: "font_style"
+                widget: "select"
+                options: ["modern", "editorial", "classic"]
+                default: "modern"
+
+          - { label: "Hero Badge Text", name: "hero_badge", widget: "string" }
+          - { label: "Hero Main Title", name: "hero_title", widget: "string" }
+          - { label: "Front Description (Hero Subtitle)", name: "description", widget: "text" }
+          - { label: "Hero Front Image", name: "hero_image", widget: "image" }
+          - { label: "Hero Primary Button Label", name: "hero_primary_cta", widget: "string" }
+          - { label: "Hero Secondary Button Label", name: "hero_secondary_cta", widget: "string" }
+
+          - { label: "About Section Title", name: "about_title", widget: "string" }
+          - { label: "About Description", name: "about_description", widget: "text" }
+          - { label: "Founder / Leadership Name", name: "founder_name", widget: "string" }
+          - { label: "Founder Role", name: "founder_role", widget: "string" }
+          - { label: "Founder Quote", name: "founder_quote", widget: "text" }
+          - { label: "Founder / About Photo", name: "founder_image", widget: "image" }
+
+          - { label: "Contact Email", name: "contact_email", widget: "string" }
+          - { label: "Contact Phone", name: "contact_phone", widget: "string" }
+          - { label: "WhatsApp Number (digits with country code)", name: "whatsapp_number", widget: "string" }
+          - { label: "Office Address", name: "address", widget: "string" }
+          - { label: "Footer Copyright", name: "footer_copyright", widget: "string" }
+          - { label: "Facebook URL", name: "facebook_url", widget: "string", required: false }
+          - { label: "Instagram URL", name: "instagram_url", widget: "string", required: false }
+          - { label: "YouTube URL", name: "youtube_url", widget: "string", required: false }
+          - { label: "LinkedIn URL", name: "linkedin_url", widget: "string", required: false }
+
+          - label: "Impact Stats"
+            name: "impact_stats"
+            widget: "list"
+            fields:
+              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Value", name: "value", widget: "string" }
+              - { label: "Suffix", name: "suffix", widget: "string", required: false, default: "+" }
+              - label: "Icon Name"
+                name: "icon_name"
+                widget: "select"
+                options: ["Users", "GraduationCap", "Sprout", "Heart", "Award", "Building2"]
+                default: "Users"
+
+          - label: "Programs & Pillars"
+            name: "programs"
+            widget: "list"
+            fields:
+              - { label: "Slug", name: "slug", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Hindi / Regional Title", name: "hindi_title", widget: "string", required: false }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Short Description", name: "short_desc", widget: "text" }
+              - { label: "Full Description", name: "full_desc", widget: "text" }
+              - { label: "Program Image", name: "image", widget: "image" }
+              - label: "Icon Name"
+                name: "icon_name"
+                widget: "select"
+                options: ["BookOpen", "Trees", "HeartHandshake", "GraduationCap", "Sprout", "ShieldCheck"]
+                default: "HeartHandshake"
+              - { label: "Active", name: "is_active", widget: "boolean", default: true }
+
+          - label: "Gallery Images"
+            name: "gallery_images"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - label: "Category"
+                name: "category"
+                widget: "select"
+                options: ["education", "environment", "social", "events", "hero", "general"]
+                default: "general"
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Alt Text", name: "alt_text", widget: "string" }
+              - { label: "Date", name: "date", widget: "datetime", required: false }
+
+          - label: "Stories & Field Reports"
+            name: "stories"
+            widget: "list"
+            fields:
+              - { label: "Slug", name: "slug", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Category", name: "category", widget: "string", default: "Impact Story" }
+              - { label: "Excerpt", name: "excerpt", widget: "text" }
+              - { label: "Full Content", name: "content", widget: "text" }
+              - { label: "Cover Image", name: "cover_image", widget: "image" }
+              - { label: "Author Name", name: "author_name", widget: "string", default: "Editorial Team" }
+              - { label: "Published Date", name: "published_at", widget: "datetime" }
+              - { label: "Published", name: "is_published", widget: "boolean", default: true }
