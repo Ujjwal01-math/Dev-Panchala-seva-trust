@@ -7,10 +7,26 @@ import type {
   PublicStat,
 } from "@/components/public/PublicHomeClient";
 
+export interface PublicGalleryCategory {
+  id: string;
+  name: string;
+  description: string;
+  photos: (PublicMedia & { createdAt: string })[];
+}
+
+function toCategorySlug(name: string, index: number): string {
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || `category-${index + 1}`;
+}
+
 export function getPublicSiteData(): {
   settings: PublicSettings;
   programs: PublicProgram[];
   stats: PublicStat[];
+  galleryCategories: PublicGalleryCategory[];
   media: (PublicMedia & { createdAt: string })[];
   blogs: PublicBlog[];
 } {
@@ -73,15 +89,29 @@ export function getPublicSiteData(): {
     iconName: s.icon_name || "Users",
   }));
 
-  const media: (PublicMedia & { createdAt: string })[] = (data.gallery_images || []).map(
-    (m, idx) => ({
-      id: idx + 1,
-      title: m.title,
-      category: m.category || "general",
-      imageUrl: m.image,
-      altText: m.alt_text || m.title,
-      createdAt: m.date || "2026-12-01T10:00:00.000Z",
-    })
+  let photoCounter = 1;
+  const galleryCategories: PublicGalleryCategory[] = (data.gallery_categories || []).map(
+    (cat, catIdx) => {
+      const id = toCategorySlug(cat.name, catIdx);
+      const photos = (cat.photos || []).map((photo) => ({
+        id: photoCounter++,
+        title: photo.title,
+        category: cat.name,
+        imageUrl: photo.image,
+        altText: photo.alt_text || photo.title,
+        createdAt: photo.date || "2026-12-01T10:00:00.000Z",
+      }));
+      return {
+        id,
+        name: cat.name,
+        description: cat.description || "",
+        photos,
+      };
+    }
+  );
+
+  const media: (PublicMedia & { createdAt: string })[] = galleryCategories.flatMap(
+    (cat) => cat.photos
   );
 
   const blogs: PublicBlog[] = (data.stories || [])
@@ -98,5 +128,5 @@ export function getPublicSiteData(): {
       publishedAt: b.published_at || "2026-12-01T10:00:00.000Z",
     }));
 
-  return { settings, programs, stats, media, blogs };
+  return { settings, programs, stats, galleryCategories, media, blogs };
 }

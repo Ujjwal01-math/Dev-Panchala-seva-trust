@@ -95,19 +95,24 @@ collections:
                 default: "HeartHandshake"
               - { label: "Active", name: "is_active", widget: "boolean", default: true }
 
-          - label: "Gallery Images"
-            name: "gallery_images"
+          - label: "Photo Galleries by Category"
+            name: "gallery_categories"
+            label_singular: "Gallery Category"
             widget: "list"
+            summary: "{{fields.name}}"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - label: "Category"
-                name: "category"
-                widget: "select"
-                options: ["education", "environment", "social", "events", "hero", "general"]
-                default: "general"
-              - { label: "Photo", name: "image", widget: "image" }
-              - { label: "Alt Text", name: "alt_text", widget: "string" }
-              - { label: "Date", name: "date", widget: "datetime", required: false }
+              - { label: "Category Name", name: "name", widget: "string" }
+              - { label: "Category Description", name: "description", widget: "string", required: false }
+              - label: "Photos in this Category"
+                name: "photos"
+                label_singular: "Photo"
+                widget: "list"
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: "Photo Title", name: "title", widget: "string" }
+                  - { label: "Upload Photo", name: "image", widget: "image" }
+                  - { label: "Alt Text", name: "alt_text", widget: "string", required: false }
+                  - { label: "Date", name: "date", widget: "datetime", required: false }
 
           - label: "Stories & Field Reports"
             name: "stories"

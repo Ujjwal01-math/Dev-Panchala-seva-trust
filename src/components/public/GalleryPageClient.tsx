@@ -1,34 +1,36 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Camera, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowRight, Camera, ChevronLeft, ChevronRight, FolderOpen, X } from "lucide-react";
 import type { PublicMedia, PublicSettings } from "@/components/public/PublicHomeClient";
+import type { PublicGalleryCategory } from "@/lib/site-data";
 import { SiteShell } from "@/components/public/SiteShell";
 
 interface GalleryPageClientProps {
   settings: PublicSettings;
-  media: (PublicMedia & { createdAt: string })[];
+  categories: PublicGalleryCategory[];
 }
 
-const CATEGORIES = [
-  { id: "all", label: "All Photos" },
-  { id: "education", label: "Education (शिक्षा)" },
-  { id: "environment", label: "Environment (पर्यावरण)" },
-  { id: "social", label: "Social Welfare" },
-  { id: "events", label: "Events" },
-  { id: "hero", label: "Hero Banners" },
-  { id: "general", label: "General" },
-];
-
-export function GalleryPageClient({ settings, media }: GalleryPageClientProps) {
-  const [filter, setFilter] = useState("all");
+export function GalleryPageClient({ settings, categories }: GalleryPageClientProps) {
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const filtered =
-    filter === "all" ? media : media.filter((item) => item.category === filter);
+  const visibleCategories =
+    selectedCategoryId === "all"
+      ? categories
+      : categories.filter((c) => c.id === selectedCategoryId);
 
+  const flatVisiblePhotos: (PublicMedia & { createdAt: string })[] = visibleCategories.flatMap(
+    (c) => c.photos
+  );
+
+  const totalPhotoCount = categories.reduce((acc, c) => acc + c.photos.length, 0);
   const activeItem =
-    lightboxIndex !== null && filtered[lightboxIndex] ? filtered[lightboxIndex] : null;
+    lightboxIndex !== null && flatVisiblePhotos[lightboxIndex]
+      ? flatVisiblePhotos[lightboxIndex]
+      : null;
+
+  let runningIndex = 0;
 
   return (
     <SiteShell settings={settings}>
@@ -47,85 +49,153 @@ export function GalleryPageClient({ settings, media }: GalleryPageClientProps) {
               On-Ground Impact Photo Gallery
             </h1>
             <p className="text-slate-200 text-sm sm:text-base">
-              Every photo uploaded via Decap CMS (<code className="text-amber-300">/admin</code>) is committed to GitHub and published here automatically.
+              Browse photos organized inside each category. In <code className="text-amber-300">/admin</code>, you can create new categories and upload photos directly inside any category.
             </p>
           </div>
           <a
             href="/admin/"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/15 border border-white/25 text-xs font-bold hover:bg-white/25 transition"
           >
-            Upload Photos in Admin <ArrowRight className="w-4 h-4" />
+            Manage Categories &amp; Photos in Admin <ArrowRight className="w-4 h-4" />
           </a>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-12 space-y-8">
+      <section className="max-w-7xl mx-auto px-4 py-12 space-y-10">
+        {/* Dynamic Category Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-2">
-            {CATEGORIES.map((cat) => {
-              const active = filter === cat.id;
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategoryId("all");
+                setLightboxIndex(null);
+              }}
+              className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition ${
+                selectedCategoryId === "all"
+                  ? "text-white border-transparent shadow-sm"
+                  : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+              }`}
+              style={
+                selectedCategoryId === "all" ? { backgroundColor: settings.primaryColor } : undefined
+              }
+            >
+              All Categories ({totalPhotoCount})
+            </button>
+
+            {categories.map((cat) => {
+              const active = selectedCategoryId === cat.id;
               return (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => {
-                    setFilter(cat.id);
+                    setSelectedCategoryId(cat.id);
                     setLightboxIndex(null);
                   }}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border transition ${
+                  className={`px-4 py-2 rounded-xl text-xs font-bold tracking-wide border transition ${
                     active
                       ? "text-white border-transparent shadow-sm"
                       : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
                   }`}
                   style={active ? { backgroundColor: settings.primaryColor } : undefined}
                 >
-                  {cat.label}
+                  {cat.name} ({cat.photos.length})
                 </button>
               );
             })}
           </div>
           <p className="text-xs font-bold text-slate-500">
-            Showing {filtered.length} {filtered.length === 1 ? "photo" : "photos"}
+            Showing {flatVisiblePhotos.length} {flatVisiblePhotos.length === 1 ? "photo" : "photos"}
           </p>
         </div>
 
-        {filtered.length === 0 ? (
+        {/* Category Sections (each category shows its own photos inside it) */}
+        {visibleCategories.length === 0 ? (
           <div className="rounded-3xl bg-white border border-slate-200 p-12 text-center space-y-2">
-            <p className="font-bold text-slate-900">No photos in this category yet.</p>
+            <p className="font-bold text-slate-900">No gallery categories found.</p>
             <p className="text-sm text-slate-500">
-              Sign in to the Admin Panel → Photos & Gallery to upload new images.
+              Open Admin → Site Settings → Photo Galleries by Category to create a category.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                className="group text-left rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                <div className="relative h-60 overflow-hidden bg-slate-100">
-                  <img
-                    src={item.imageUrl}
-                    alt={item.altText}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                  />
-                  <span
-                    className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold uppercase text-white shadow"
-                    style={{ backgroundColor: settings.primaryColor }}
-                  >
-                    {item.category}
-                  </span>
+          <div className="space-y-12">
+            {visibleCategories.map((cat) => {
+              const startIndex = runningIndex;
+              runningIndex += cat.photos.length;
+
+              return (
+                <div
+                  key={cat.id}
+                  className="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div className="flex items-start gap-3">
+                      <div
+                        className="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0"
+                        style={{ backgroundColor: settings.primaryColor }}
+                      >
+                        <FolderOpen className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                          {cat.name}
+                        </h2>
+                        {cat.description && (
+                          <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                            {cat.description}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    <span
+                      className="px-3 py-1 rounded-full text-xs font-bold text-white"
+                      style={{ backgroundColor: settings.secondaryColor }}
+                    >
+                      {cat.photos.length} {cat.photos.length === 1 ? "Photo" : "Photos"}
+                    </span>
+                  </div>
+
+                  {cat.photos.length === 0 ? (
+                    <div className="rounded-2xl bg-slate-50 border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">
+                      No photos added to <strong>{cat.name}</strong> yet. Upload photos inside this category from{" "}
+                      <a href="/admin/" className="font-bold underline" style={{ color: settings.primaryColor }}>
+                        Admin
+                      </a>
+                      .
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {cat.photos.map((item, idx) => {
+                        const globalIdx = startIndex + idx;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => setLightboxIndex(globalIdx)}
+                            className="group text-left rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                          >
+                            <div className="relative h-56 overflow-hidden bg-slate-100">
+                              <img
+                                src={item.imageUrl}
+                                alt={item.altText}
+                                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                              />
+                            </div>
+                            <div className="p-4 bg-white">
+                              <p className="font-bold text-slate-900">{item.title}</p>
+                              <p className="text-xs text-slate-400 mt-1">
+                                Added {new Date(item.createdAt).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-                <div className="p-5">
-                  <p className="font-bold text-slate-900">{item.title}</p>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Added {new Date(item.createdAt).toLocaleDateString()}
-                  </p>
-                </div>
-              </button>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>
@@ -146,13 +216,15 @@ export function GalleryPageClient({ settings, media }: GalleryPageClientProps) {
                 alt={activeItem.altText}
                 className="w-full max-h-[72vh] object-contain mx-auto"
               />
-              {filtered.length > 1 && (
+              {flatVisiblePhotos.length > 1 && (
                 <>
                   <button
                     type="button"
                     aria-label="Previous photo"
                     onClick={() =>
-                      setLightboxIndex((lightboxIndex - 1 + filtered.length) % filtered.length)
+                      setLightboxIndex(
+                        (lightboxIndex - 1 + flatVisiblePhotos.length) % flatVisiblePhotos.length
+                      )
                     }
                     className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/90 text-slate-900 shadow-lg hover:bg-white"
                   >
@@ -161,7 +233,9 @@ export function GalleryPageClient({ settings, media }: GalleryPageClientProps) {
                   <button
                     type="button"
                     aria-label="Next photo"
-                    onClick={() => setLightboxIndex((lightboxIndex + 1) % filtered.length)}
+                    onClick={() =>
+                      setLightboxIndex((lightboxIndex + 1) % flatVisiblePhotos.length)
+                    }
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/90 text-slate-900 shadow-lg hover:bg-white"
                   >
                     <ChevronRight className="w-5 h-5" />

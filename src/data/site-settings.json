@@ -95,41 +95,59 @@
       "category": "Social Activities"
     }
   ],
-  "gallery_images": [
+  "gallery_categories": [
     {
-      "title": "Shiksha Learning & Book Distribution Drive",
-      "category": "education",
-      "image": "/images/pillar-education.svg",
-      "alt_text": "Students receiving study kits under Shiksha program",
-      "date": "2026-12-01T10:00:00.000Z"
+      "name": "Education (शिक्षा)",
+      "description": "Learning centers, school kit distribution, and student mentorship drives.",
+      "photos": [
+        {
+          "title": "Shiksha Learning & Book Distribution Drive",
+          "image": "/images/pillar-education.svg",
+          "alt_text": "Students receiving study kits under Shiksha program",
+          "date": "2026-12-01T10:00:00.000Z"
+        },
+        {
+          "title": "Students ",
+          "image": "/uploads/081026_sports.jpg",
+          "alt_text": "Students of central university of jammu",
+          "date": "2026-12-25T20:28:00.000+05:30"
+        }
+      ]
     },
     {
-      "title": "Paryavaran Himalayan Plantation Campaign",
-      "category": "environment",
-      "image": "/images/pillar-environment.svg",
-      "alt_text": "Volunteers planting native pine saplings",
-      "date": "2026-12-05T10:00:00.000Z"
+      "name": "Environment (पर्यावरण)",
+      "description": "Native Himalayan tree plantation and clean watershed campaigns.",
+      "photos": [
+        {
+          "title": "Paryavaran Himalayan Plantation Campaign",
+          "image": "/images/pillar-environment.svg",
+          "alt_text": "Volunteers planting native pine saplings",
+          "date": "2026-12-05T10:00:00.000Z"
+        },
+        {
+          "title": "Ujjwal Singh ",
+          "image": "/uploads/71kggbk0pll._ac_uf350-350_ql50_.jpg",
+          "alt_text": "Ramayan",
+          "date": "2026-12-25T18:19:00.000+05:30"
+        }
+      ]
     },
     {
-      "title": "Community Health & Social Support Camp",
-      "category": "social",
-      "image": "/images/pillar-social.svg",
-      "alt_text": "Community outreach and social welfare camp",
-      "date": "2026-12-10T10:00:00.000Z"
+      "name": "Social Welfare (सामाजिक गतिविधियाँ)",
+      "description": "Community health camps, winter relief, and women empowerment workshops.",
+      "photos": [
+        {
+          "title": "Community Health & Social Support Camp",
+          "image": "/images/pillar-social.svg",
+          "alt_text": "Community outreach and social welfare camp",
+          "date": "2026-12-10T10:00:00.000Z"
+        }
+      ]
     },
     {
-      "category": "environment",
-      "title": "Ujjwal Singh ",
-      "image": "/uploads/71kggbk0pll._ac_uf350-350_ql50_.jpg",
-      "alt_text": "Ramayan",
-      "date": "2026-12-25T18:19:00.000+05:30"
-    },
-    {
-      "category": "education",
-      "title": "Students ",
-      "image": "/uploads/081026_sports.jpg",
-      "alt_text": "Students of central university of jammu",
-      "date": "2026-12-25T20:28:00.000+05:30"
+      "name": "Events & Outreach",
+      "description": "Public awareness rallies, volunteer meets, and community gatherings.",
+      "photos": []
     }
   ],
   "stories": [
