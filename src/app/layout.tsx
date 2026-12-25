@@ -15,17 +15,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <Script
-          src="https://identity.netlify.com/v1/netlify-identity-widget.js"
-          strategy="beforeInteractive"
-        />
-      </head>
       <body className="antialiased selection:bg-orange-100 selection:text-slate-900">
         {children}
+        <Script
+          src="https://identity.netlify.com/v1/netlify-identity-widget.js"
+          strategy="afterInteractive"
+        />
         <Script id="netlify-identity-redirect" strategy="afterInteractive">
           {`
-            if (window.netlifyIdentity) {
+            function initNetlifyIdentity() {
+              if (!window.netlifyIdentity) return;
               window.netlifyIdentity.on("init", function (user) {
                 if (!user) {
                   window.netlifyIdentity.on("login", function () {
@@ -33,6 +32,19 @@ export default function RootLayout({
                   });
                 }
               });
+              var hash = window.location.hash || "";
+              if (
+                hash.indexOf("invite_token=") !== -1 ||
+                hash.indexOf("recovery_token=") !== -1 ||
+                hash.indexOf("confirmation_token=") !== -1
+              ) {
+                window.location.href = "/admin/" + hash;
+              }
+            }
+            if (document.readyState === "complete") {
+              initNetlifyIdentity();
+            } else {
+              window.addEventListener("load", initNetlifyIdentity);
             }
           `}
         </Script>
