@@ -62,37 +62,37 @@
   ],
   "programs": [
     {
-      "slug": "shiksha-education",
-      "title": "Shiksha (Education)",
-      "hindi_title": "शिक्षा",
-      "category": "Education",
-      "short_desc": "Learning centers, school kits, digital literacy, and scholarships for underserved children across J&K.",
       "full_desc": "Our Shiksha initiative bridges learning gaps in rural and semi-urban communities by providing evening study centers, textbooks, school uniforms, digital tablets, and mentorship for first-generation learners.",
-      "image": "/images/pillar-education.svg",
+      "hindi_title": "शिक्षा",
+      "slug": "shiksha-education",
       "icon_name": "BookOpen",
-      "is_active": true
+      "short_desc": "Learning centers, school kits, digital literacy, and scholarships for underserved children across J&K.",
+      "title": "Shiksha (Education)",
+      "image": "/images/pillar-education.svg",
+      "is_active": true,
+      "category": "Education"
     },
     {
-      "slug": "paryavaran-environment",
-      "title": "Paryavaran (Environment)",
-      "hindi_title": "पर्यावरण",
-      "category": "Environment",
-      "short_desc": "Native tree plantation drives, mountain watershed conservation, and plastic-free village campaigns.",
       "full_desc": "Paryavaran mobilizes youth and local panchayats to plant native Himalayan saplings, clean local springs, organize zero-waste community drives, and promote sustainable climate resilience.",
-      "image": "/images/pillar-environment.svg",
+      "hindi_title": "पर्यावरण",
+      "slug": "paryavaran-environment",
       "icon_name": "Trees",
-      "is_active": true
+      "short_desc": "Native tree plantation drives, mountain watershed conservation, and plastic-free village campaigns.",
+      "title": "Paryavaran (Environment)",
+      "image": "/images/pillar-environment.svg",
+      "is_active": true,
+      "category": "Environment"
     },
     {
-      "slug": "samajik-gatividhiyan-social",
-      "title": "Samajik Gatividhiyan (Social Welfare)",
-      "hindi_title": "सामाजिक गतिविधियाँ",
-      "category": "Social Activities",
-      "short_desc": "Health camps, winter relief kits, women empowerment workshops, and community aid drives.",
       "full_desc": "Our social outreach brings medical checkups, blood donation camps, nutrition kits, skill-building workshops for women, and emergency relief directly to families who need support most.",
-      "image": "/images/pillar-social.svg",
+      "hindi_title": "सामाजिक गतिविधियाँ",
+      "slug": "samajik-gatividhiyan-social",
       "icon_name": "HeartHandshake",
-      "is_active": true
+      "short_desc": "Health camps, winter relief kits, women empowerment workshops, and community aid drives.",
+      "title": "Samajik Gatividhiyan (Social Welfare)",
+      "image": "/images/pillar-social.svg",
+      "is_active": true,
+      "category": "Social Activities"
     }
   ],
   "gallery_images": [
@@ -116,30 +116,37 @@
       "image": "/images/pillar-social.svg",
       "alt_text": "Community outreach and social welfare camp",
       "date": "2026-12-10T10:00:00.000Z"
+    },
+    {
+      "category": "environment",
+      "title": "Ujjwal Singh ",
+      "image": "/uploads/71kggbk0pll._ac_uf350-350_ql50_.jpg",
+      "alt_text": "Ramayan",
+      "date": "2026-12-25T18:19:00.000+05:30"
     }
   ],
   "stories": [
     {
-      "slug": "winter-shiksha-kit-distribution-jammu",
-      "title": "Winter Shiksha Kit Distribution Reaches 500+ Rural Students",
-      "category": "Education",
       "excerpt": "Volunteers distributed warm uniforms, notebooks, and solar study lamps across 12 village learning centers.",
-      "content": "With winter temperatures dropping across Jammu & Kashmir, Dev Panchala Sewa Trust volunteers completed a multi-village distribution drive equipping more than 500 students with warm sweaters, solar study lamps, and complete stationery kits so learning never pauses.",
-      "cover_image": "/images/pillar-education.svg",
-      "author_name": "Education Desk",
       "published_at": "2026-12-08T10:00:00.000Z",
-      "is_published": true
+      "slug": "winter-shiksha-kit-distribution-jammu",
+      "cover_image": "/images/pillar-education.svg",
+      "title": "Winter Shiksha Kit Distribution Reaches 500+ Rural Students",
+      "content": "With winter temperatures dropping across Jammu & Kashmir, Dev Panchala Sewa Trust volunteers completed a multi-village distribution drive equipping more than 500 students with warm sweaters, solar study lamps, and complete stationery kits so learning never pauses.",
+      "is_published": true,
+      "category": "Education",
+      "author_name": "Education Desk"
     },
     {
-      "slug": "paryavaran-green-drive-2000-saplings",
-      "title": "Paryavaran Green Drive: 2,000 Native Saplings Planted With Youth Volunteers",
-      "category": "Environment",
       "excerpt": "Students, teachers, and local residents joined hands to restore hillside green cover and protect local water sources.",
-      "content": "Under the Paryavaran initiative, over 350 youth volunteers planted 2,000 native deodar and fruit-bearing saplings while installing protective tree guards and adopting watering schedules for the first two years.",
-      "cover_image": "/images/pillar-environment.svg",
-      "author_name": "Environment Wing",
       "published_at": "2026-12-10T10:00:00.000Z",
-      "is_published": true
+      "slug": "paryavaran-green-drive-2000-saplings",
+      "cover_image": "/images/pillar-environment.svg",
+      "title": "Paryavaran Green Drive: 2,000 Native Saplings Planted With Youth Volunteers",
+      "content": "Under the Paryavaran initiative, over 350 youth volunteers planted 2,000 native deodar and fruit-bearing saplings while installing protective tree guards and adopting watering schedules for the first two years.",
+      "is_published": true,
+      "category": "Environment",
+      "author_name": "Environment Wing"
     }
   ]
 }
