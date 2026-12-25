@@ -147,7 +147,13 @@
     {
       "name": "Events & Outreach",
       "description": "Public awareness rallies, volunteer meets, and community gatherings.",
-      "photos": []
+      "photos": [
+        {
+          "title": "volunteers ",
+          "image": "/uploads/images-1-.jpg",
+          "date": "2026-12-25T21:12:00.000+05:30"
+        }
+      ]
     }
   ],
   "stories": [
