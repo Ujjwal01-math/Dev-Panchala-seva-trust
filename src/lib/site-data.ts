@@ -101,6 +101,8 @@ interface RawSiteSettings {
   founder_role: string;
   founder_quote: string;
   founder_image: string;
+  trustee_section_badge?: string;
+  trustee_section_title?: string;
   contact_email: string;
   contact_phone: string;
   whatsapp_number: string;
@@ -162,6 +164,8 @@ export function getPublicSiteData(): {
     founderRole: data.founder_role,
     founderQuote: data.founder_quote,
     founderImageUrl: data.founder_image,
+    trusteeSectionBadge: data.trustee_section_badge || "Leadership & Governance",
+    trusteeSectionTitle: data.trustee_section_title || "Message From Our Trustee",
     contactEmail: data.contact_email,
     contactPhone: data.contact_phone,
     whatsappNumber: data.whatsapp_number,

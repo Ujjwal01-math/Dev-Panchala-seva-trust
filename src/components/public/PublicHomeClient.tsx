@@ -45,6 +45,8 @@ export interface PublicSettings {
   founderRole: string;
   founderQuote: string;
   founderImageUrl: string;
+  trusteeSectionBadge: string;
+  trusteeSectionTitle: string;
   contactEmail: string;
   contactPhone: string;
   whatsappNumber: string;
@@ -379,10 +381,10 @@ export function PublicHomeClient({
           <div className="max-w-7xl mx-auto space-y-12">
             <div className="text-center max-w-2xl mx-auto">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider text-amber-300">
-                <Users className="w-3.5 h-3.5" /> Leadership &amp; Governance
+                <Users className="w-3.5 h-3.5" /> {settings.trusteeSectionBadge}
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold mt-3">
-                Message From Our Trustee
+                {settings.trusteeSectionTitle}
               </h2>
             </div>
 

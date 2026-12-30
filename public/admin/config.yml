@@ -114,7 +114,9 @@ collections:
                   - { label: "Alt Text", name: "alt_text", widget: "string", required: false }
                   - { label: "Date", name: "date", widget: "datetime", required: false }
 
-          - label: "Trustees (Big Photo & Message)"
+          - { label: "Trustee Section Badge", name: "trustee_section_badge", widget: "string", required: false, default: "Leadership & Governance" }
+          - { label: "Trustee Section Heading", name: "trustee_section_title", widget: "string", required: false, default: "Message From Our Trustee" }
+          - label: "Trustees (Big Photo & Editable Message)"
             name: "trustees"
             label_singular: "Trustee"
             widget: "list"
@@ -123,7 +125,7 @@ collections:
               - { label: "Trustee Name", name: "name", widget: "string" }
               - { label: "Role / Designation", name: "role", widget: "string" }
               - { label: "Big Trustee Photo", name: "photo", widget: "image" }
-              - { label: "Trustee Message / Description", name: "message", widget: "text" }
+              - { label: "Message from Trustee (Editable)", name: "message", widget: "text" }
 
           - label: "Our Supporters (Companies & Partners)"
             name: "supporters"
