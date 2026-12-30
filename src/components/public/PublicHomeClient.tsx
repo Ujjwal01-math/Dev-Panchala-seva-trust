@@ -135,21 +135,21 @@ export function PublicHomeClient({
 
   return (
     <SiteShell settings={settings}>
-      {/* Hero Section with Indian NGO Documentary Photo */}
+      {/* Hero Section with Crisp Visible Indian NGO Documentary Photo */}
       <section
         id="top"
-        className="relative min-h-[82vh] flex items-center pt-28 pb-24 px-4 overflow-hidden text-white"
-        style={{ backgroundColor: settings.primaryColor }}
+        className="relative min-h-[82vh] flex items-center pt-28 pb-24 px-4 overflow-hidden text-white bg-slate-950"
       >
         <img
           src={settings.heroImageUrl}
           alt={settings.ngoName}
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
           className="absolute inset-0"
           style={{
-            background: `linear-gradient(105deg, #0F172AE0 10%, ${settings.primaryColor}BA 55%, #0F172A99 100%)`,
+            background:
+              "linear-gradient(95deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.42) 52%, rgba(15, 23, 42, 0.12) 100%)",
           }}
         />
         <div className="relative max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
