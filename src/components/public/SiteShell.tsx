@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Lock, Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import { Menu, MessageCircle, Sparkles, X } from "lucide-react";
 import type { PublicSettings } from "@/components/public/PublicHomeClient";
 
 interface SiteShellProps {
@@ -16,7 +16,6 @@ const NAV_LINKS = [
   { href: "/programs", label: "Programs & Impact" },
   { href: "/gallery", label: "Gallery" },
   { href: "/messages", label: "Messages" },
-  { href: "/donate", label: "Donate" },
 ];
 
 export function SiteShell({ settings, children }: SiteShellProps) {
@@ -105,19 +104,12 @@ export function SiteShell({ settings, children }: SiteShellProps) {
           </nav>
 
           <div className="hidden md:flex items-center gap-2.5">
-            <a
-              href="/admin/"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:bg-slate-50 transition"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              Admin
-            </a>
             <Link
-              href="/donate"
+              href="/messages"
               className="px-4 py-2 rounded-xl text-sm font-bold text-white shadow-sm hover:opacity-95 transition"
               style={{ backgroundColor: settings.secondaryColor }}
             >
-              Donate Now
+              Join &amp; Support
             </Link>
           </div>
 
@@ -147,20 +139,13 @@ export function SiteShell({ settings, children }: SiteShellProps) {
             ))}
             <div className="flex gap-2 pt-2 border-t border-slate-100">
               <Link
-                href="/donate"
+                href="/messages"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 text-center py-2.5 rounded-xl text-white font-bold"
                 style={{ backgroundColor: settings.secondaryColor }}
               >
-                Donate Now
+                Join &amp; Support
               </Link>
-              <a
-                href="/admin/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-bold"
-              >
-                Admin
-              </a>
             </div>
           </div>
         )}
@@ -187,11 +172,9 @@ export function SiteShell({ settings, children }: SiteShellProps) {
             <h4 className="font-bold text-white text-sm mb-3">Website Pages</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/" className="hover:text-white">Home</Link></li>
-              <li><Link href="/programs" className="hover:text-white">Programs & Impact Map</Link></li>
+              <li><Link href="/programs" className="hover:text-white">Programs &amp; Impact Map</Link></li>
               <li><Link href="/gallery" className="hover:text-white">Photo Gallery</Link></li>
-              <li><Link href="/messages" className="hover:text-white">Messages & Volunteer</Link></li>
-              <li><Link href="/donate" className="hover:text-white">Donate & Support</Link></li>
-              <li><a href="/admin/" className="hover:text-white text-amber-300">Admin CMS Login</a></li>
+              <li><Link href="/messages" className="hover:text-white">Messages &amp; Volunteer</Link></li>
             </ul>
           </div>
 

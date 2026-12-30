@@ -98,11 +98,11 @@ export function ProgramsGridClient({
               <p className="text-slate-700 leading-relaxed">{activeProgram.fullDesc}</p>
               <div className="pt-3 flex justify-end gap-2">
                 <Link
-                  href="/donate"
+                  href="/messages"
                   className="px-5 py-2.5 rounded-xl text-sm font-bold text-white"
                   style={{ backgroundColor: secondaryColor }}
                 >
-                  Support This Program
+                  Volunteer / Partner With Us
                 </Link>
               </div>
             </div>

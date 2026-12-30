@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Camera, ChevronLeft, ChevronRight, FolderOpen, X } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, FolderOpen, X } from "lucide-react";
 import type { PublicMedia, PublicSettings } from "@/components/public/PublicHomeClient";
 import type { PublicGalleryCategory } from "@/lib/site-data";
 import { SiteShell } from "@/components/public/SiteShell";
@@ -49,15 +49,9 @@ export function GalleryPageClient({ settings, categories }: GalleryPageClientPro
               On-Ground Impact Photo Gallery
             </h1>
             <p className="text-slate-200 text-sm sm:text-base">
-              Browse photos organized inside each category. In <code className="text-amber-300">/admin</code>, you can create new categories and upload photos directly inside any category.
+              Browse photos organized inside each category — documenting our work in education, environment, and community welfare across Jammu &amp; Kashmir.
             </p>
           </div>
-          <a
-            href="/admin/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/15 border border-white/25 text-xs font-bold hover:bg-white/25 transition"
-          >
-            Manage Categories &amp; Photos in Admin <ArrowRight className="w-4 h-4" />
-          </a>
         </div>
       </section>
 
@@ -158,11 +152,7 @@ export function GalleryPageClient({ settings, categories }: GalleryPageClientPro
 
                   {cat.photos.length === 0 ? (
                     <div className="rounded-2xl bg-slate-50 border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">
-                      No photos added to <strong>{cat.name}</strong> yet. Upload photos inside this category from{" "}
-                      <a href="/admin/" className="font-bold underline" style={{ color: settings.primaryColor }}>
-                        Admin
-                      </a>
-                      .
+                      Photos for <strong>{cat.name}</strong> will be updated soon.
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

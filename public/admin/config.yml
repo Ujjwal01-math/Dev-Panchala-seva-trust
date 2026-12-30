@@ -114,6 +114,28 @@ collections:
                   - { label: "Alt Text", name: "alt_text", widget: "string", required: false }
                   - { label: "Date", name: "date", widget: "datetime", required: false }
 
+          - label: "Trustees (Big Photo & Message)"
+            name: "trustees"
+            label_singular: "Trustee"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.role}}"
+            fields:
+              - { label: "Trustee Name", name: "name", widget: "string" }
+              - { label: "Role / Designation", name: "role", widget: "string" }
+              - { label: "Big Trustee Photo", name: "photo", widget: "image" }
+              - { label: "Trustee Message / Description", name: "message", widget: "text" }
+
+          - label: "Our Supporters (Companies & Partners)"
+            name: "supporters"
+            label_singular: "Supporter"
+            widget: "list"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Company / Organization Name", name: "name", widget: "string" }
+              - { label: "Support Type / Category", name: "category", widget: "string", required: false, default: "CSR & Community Partner" }
+              - { label: "Company Logo (Optional)", name: "logo", widget: "image", required: false }
+              - { label: "Website URL (Optional)", name: "website", widget: "string", required: false }
+
           - label: "Stories & Field Reports"
             name: "stories"
             widget: "list"

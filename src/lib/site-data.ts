@@ -5,6 +5,8 @@ import type {
   PublicProgram,
   PublicSettings,
   PublicStat,
+  PublicSupporter,
+  PublicTrustee,
 } from "@/components/public/PublicHomeClient";
 
 export interface PublicGalleryCategory {
@@ -44,6 +46,20 @@ interface RawImpactStat {
   value: string;
   suffix?: string;
   icon_name?: string;
+}
+
+interface RawTrustee {
+  name: string;
+  role: string;
+  photo: string;
+  message: string;
+}
+
+interface RawSupporter {
+  name: string;
+  category?: string;
+  logo?: string;
+  website?: string;
 }
 
 interface RawStory {
@@ -97,6 +113,8 @@ interface RawSiteSettings {
   impact_stats?: RawImpactStat[];
   programs?: RawProgram[];
   gallery_categories?: RawGalleryCategory[];
+  trustees?: RawTrustee[];
+  supporters?: RawSupporter[];
   stories?: RawStory[];
 }
 
@@ -114,6 +132,8 @@ export function getPublicSiteData(): {
   stats: PublicStat[];
   galleryCategories: PublicGalleryCategory[];
   media: (PublicMedia & { createdAt: string })[];
+  trustees: PublicTrustee[];
+  supporters: PublicSupporter[];
   blogs: PublicBlog[];
 } {
   const data = siteSettingsJson as RawSiteSettings;
@@ -200,6 +220,22 @@ export function getPublicSiteData(): {
     (cat) => cat.photos
   );
 
+  const trustees: PublicTrustee[] = (data.trustees || []).map((t, idx) => ({
+    id: idx + 1,
+    name: t.name,
+    role: t.role,
+    photo: t.photo || data.founder_image,
+    message: t.message,
+  }));
+
+  const supporters: PublicSupporter[] = (data.supporters || []).map((s, idx) => ({
+    id: idx + 1,
+    name: s.name,
+    category: s.category || "Supporting Partner",
+    logo: s.logo || "",
+    website: s.website || "",
+  }));
+
   const blogs: PublicBlog[] = (data.stories || [])
     .filter((b) => b.is_published !== false)
     .map((b, idx) => ({
@@ -214,5 +250,14 @@ export function getPublicSiteData(): {
       publishedAt: b.published_at || "2026-12-01T10:00:00.000Z",
     }));
 
-  return { settings, programs, stats, galleryCategories, media, blogs };
+  return {
+    settings,
+    programs,
+    stats,
+    galleryCategories,
+    media,
+    trustees,
+    supporters,
+    blogs,
+  };
 }

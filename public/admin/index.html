@@ -7,6 +7,26 @@
     <link rel="icon" type="image/jpeg" href="/images/trust-logo.jpg" />
     <title>Admin Content Manager — Dev Panchala Sewa Trust</title>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <style>
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+        background-color: #f8fafc;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("/images/trust-logo.jpg");
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: min(440px, 72vw);
+        opacity: 0.14;
+        pointer-events: none;
+        z-index: 0;
+      }
+    </style>
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
