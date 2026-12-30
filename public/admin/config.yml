@@ -1,6 +1,9 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: Ujjwal01-math/Dev-Panchala-seva-trust
   branch: main
+  base_url: https://YOUR-VERCEL-DOMAIN.vercel.app
+  auth_endpoint: api/oauth
 
 media_folder: "public/uploads"
 public_folder: "/uploads"

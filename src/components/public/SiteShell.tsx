@@ -187,7 +187,7 @@ export function SiteShell({ settings, children }: SiteShellProps) {
         </div>
         <div className="max-w-7xl mx-auto pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <p>{settings.footerCopyright}</p>
-          <p>Git-backed Decap CMS • Netlify Identity &amp; Git Gateway • CSP Headers</p>
+          <p>Git-backed Decap CMS • GitHub OAuth &amp; Vercel Auto-Deploy • CSP Headers</p>
         </div>
       </footer>
 

@@ -6,7 +6,6 @@
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/jpeg" href="/images/trust-logo.jpg" />
     <title>Admin Content Manager — Dev Panchala Sewa Trust</title>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <style>
       html,
       body {
@@ -27,19 +26,32 @@
         z-index: 0;
       }
     </style>
+    <script>
+      (function () {
+        var origFetch = window.fetch;
+        window.fetch = function (input, init) {
+          var url = typeof input === "string" ? input : input && input.url ? input.url : "";
+          if (url.indexOf("config.yml") !== -1) {
+            return origFetch.call(this, input, init).then(function (res) {
+              return res.text().then(function (text) {
+                var patched = text.replace(
+                  "https://YOUR-VERCEL-DOMAIN.vercel.app",
+                  window.location.origin
+                );
+                return new Response(patched, {
+                  status: res.status,
+                  statusText: res.statusText,
+                  headers: res.headers,
+                });
+              });
+            });
+          }
+          return origFetch.apply(this, arguments);
+        };
+      })();
+    </script>
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-    <script>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on("init", function (user) {
-          if (!user) {
-            window.netlifyIdentity.on("login", function () {
-              document.location.href = "/admin/";
-            });
-          }
-        });
-      }
-    </script>
   </body>
 </html>

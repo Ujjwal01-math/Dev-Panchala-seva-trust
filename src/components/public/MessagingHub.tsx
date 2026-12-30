@@ -33,28 +33,24 @@ export function MessagingHub({
     setSendError("");
     setSending(true);
 
-    const ticketCode = `MSG-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const payload = new URLSearchParams({
-      "form-name": "trust-messages",
-      ticketCode,
-      senderName: senderName.trim(),
-      senderEmail: senderEmail.trim(),
-      senderPhone: senderPhone.trim(),
-      category,
-      subject: subject.trim(),
-      body: body.trim(),
-    });
-
     try {
-      const res = await fetch("/__forms.html", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: payload.toString(),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          senderName: senderName.trim(),
+          senderEmail: senderEmail.trim(),
+          senderPhone: senderPhone.trim(),
+          category,
+          subject: subject.trim(),
+          body: body.trim(),
+        }),
       });
-      if (!res.ok) {
-        setSendError("Unable to submit message right now. Please try WhatsApp or email.");
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setSendError(data.error || "Unable to submit message right now. Please try WhatsApp or email.");
       } else {
-        setSentTicket(ticketCode);
+        setSentTicket(data.data.ticketCode);
         setSenderName("");
         setSenderEmail("");
         setSenderPhone("");
@@ -81,7 +77,7 @@ export function MessagingHub({
           <div>
             <h3 className="text-xl font-bold text-slate-900">Direct Trust Messaging</h3>
             <p className="text-xs text-slate-500">
-              Delivered via Netlify Forms &amp; direct Trust channels
+              Direct Trust Inquiry &amp; Volunteer Desk
             </p>
           </div>
         </div>
@@ -116,13 +112,9 @@ export function MessagingHub({
         </div>
       ) : (
         <form
-          name="trust-messages"
-          method="POST"
-          data-netlify="true"
           onSubmit={handleSend}
           className="space-y-4"
         >
-          <input type="hidden" name="form-name" value="trust-messages" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input
               type="text"

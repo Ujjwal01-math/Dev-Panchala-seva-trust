@@ -59,7 +59,7 @@ export default function MessagesPage() {
           <div className="rounded-3xl bg-slate-900 text-slate-200 p-6 space-y-2 text-sm">
             <h3 className="font-bold text-white text-base">Direct Response Channels</h3>
             <p className="text-slate-400">
-              • Messages submitted here are captured by Netlify Forms and delivered to the Trust Dashboard & email notifications.
+              • Messages submitted here generate an instant Ticket ID and forward to the Trust inbox (when Web3Forms is configured) or via direct email.
             </p>
             <p className="text-slate-400">
               • For urgent volunteer or community support inquiries, click <strong>Chat on WhatsApp</strong> anytime.
