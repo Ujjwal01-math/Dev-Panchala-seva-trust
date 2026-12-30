@@ -14,6 +14,92 @@ export interface PublicGalleryCategory {
   photos: (PublicMedia & { createdAt: string })[];
 }
 
+interface RawPhoto {
+  title: string;
+  image: string;
+  alt_text?: string;
+  date?: string;
+}
+
+interface RawGalleryCategory {
+  name: string;
+  description?: string;
+  photos?: RawPhoto[];
+}
+
+interface RawProgram {
+  slug: string;
+  title: string;
+  hindi_title?: string;
+  category: string;
+  short_desc: string;
+  full_desc: string;
+  image: string;
+  icon_name?: string;
+  is_active?: boolean;
+}
+
+interface RawImpactStat {
+  label: string;
+  value: string;
+  suffix?: string;
+  icon_name?: string;
+}
+
+interface RawStory {
+  slug: string;
+  title: string;
+  category: string;
+  excerpt: string;
+  content: string;
+  cover_image: string;
+  author_name?: string;
+  published_at?: string;
+  is_published?: boolean;
+}
+
+interface RawSiteSettings {
+  ngo_name: string;
+  regional_name: string;
+  tagline: string;
+  registration_info: string;
+  logo_url: string;
+  theme: {
+    preset?: string;
+    primary_color: string;
+    secondary_color: string;
+    accent_color: string;
+    surface_color: string;
+    text_color: string;
+    font_style: string;
+  };
+  hero_badge: string;
+  hero_title: string;
+  description: string;
+  hero_image: string;
+  hero_primary_cta: string;
+  hero_secondary_cta: string;
+  about_title: string;
+  about_description: string;
+  founder_name: string;
+  founder_role: string;
+  founder_quote: string;
+  founder_image: string;
+  contact_email: string;
+  contact_phone: string;
+  whatsapp_number: string;
+  address: string;
+  footer_copyright: string;
+  facebook_url?: string;
+  instagram_url?: string;
+  youtube_url?: string;
+  linkedin_url?: string;
+  impact_stats?: RawImpactStat[];
+  programs?: RawProgram[];
+  gallery_categories?: RawGalleryCategory[];
+  stories?: RawStory[];
+}
+
 function toCategorySlug(name: string, index: number): string {
   const slug = name
     .toLowerCase()
@@ -30,7 +116,7 @@ export function getPublicSiteData(): {
   media: (PublicMedia & { createdAt: string })[];
   blogs: PublicBlog[];
 } {
-  const data = siteSettingsJson;
+  const data = siteSettingsJson as RawSiteSettings;
 
   const settings: PublicSettings = {
     ngoName: data.ngo_name,
