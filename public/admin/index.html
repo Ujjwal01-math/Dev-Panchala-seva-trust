@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <link rel="icon" type="image/jpeg" href="/images/trust-logo.jpg" />
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
     <title>Admin Content Manager — Dev Panchala Sewa Trust</title>
     <style>
       html,
@@ -32,7 +33,7 @@
         window.fetch = function (input, init) {
           var url = typeof input === "string" ? input : input && input.url ? input.url : "";
           if (url.indexOf("config.yml") !== -1) {
-            return origFetch.call(this, input, init).then(function (res) {
+            return origFetch.call(this, "/admin/config.yml", init).then(function (res) {
               return res.text().then(function (text) {
                 var patched = text.replace(
                   "https://YOUR-VERCEL-DOMAIN.vercel.app",
