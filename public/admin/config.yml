@@ -2,7 +2,7 @@ backend:
   name: github
   repo: Ujjwal01-math/Dev-Panchala-seva-trust
   branch: main
-  base_url: https://YOUR-VERCEL-DOMAIN.vercel.app
+  base_url: https://dev-panchala-seva-trust.vercel.app
   auth_endpoint: api/oauth
 
 media_folder: "public/uploads"
