@@ -183,7 +183,7 @@ function renderLoginPageHtml(options: {
       }
       ${
         showGitHubOption
-          ? `<div class="divider">or</div><a class="btn-gh" href="/api/oauth?provider=github">Sign in with GitHub</a>`
+          ? `<div class="divider">or</div><a class="btn-gh" href="/api/oauth?mode=github">Sign in with GitHub</a>`
           : ""
       }
     </div>
@@ -200,15 +200,15 @@ function renderLoginPageHtml(options: {
 }
 
 export async function GET(req: NextRequest) {
-  const provider = req.nextUrl.searchParams.get("provider");
+  const mode = req.nextUrl.searchParams.get("mode");
   const clientId = process.env.GITHUB_CLIENT_ID;
   const hasPasswordAuth = Boolean(
     process.env.GITHUB_TOKEN &&
       (process.env.ADMIN_USERS || (process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD))
   );
 
-  // Explicit GitHub OAuth flow if requested OR if password auth isn't configured yet
-  if (provider === "github" || (!hasPasswordAuth && clientId)) {
+  // Explicit GitHub OAuth flow only when ?mode=github is clicked OR if password auth isn't configured
+  if (mode === "github" || (!hasPasswordAuth && clientId)) {
     if (!clientId) {
       return renderLoginPageHtml({
         error: "Neither ADMIN_USERS + GITHUB_TOKEN nor GITHUB_CLIENT_ID is configured.",
