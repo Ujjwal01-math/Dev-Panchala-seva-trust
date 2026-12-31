@@ -330,8 +330,8 @@ export function PublicHomeClient({
               className="rounded-2xl h-48 sm:h-56 w-full object-cover shadow-md mt-6"
             />
             <img
-              src="/images/indian-samajik.jpg"
-              alt="Indian community health and winter relief camp"
+              src={settings.founderImageUrl || "/images/indian-samajik.jpg"}
+              alt={settings.founderName || "Dev Panchala Sewa Trust community outreach"}
               className="col-span-2 rounded-2xl h-48 sm:h-56 w-full object-cover shadow-md"
             />
           </div>
