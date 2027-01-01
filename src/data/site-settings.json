@@ -220,5 +220,172 @@
       "category": "Environment",
       "author_name": "Environment Wing"
     }
-  ]
+  ],
+  "about_page": {
+    "hero_title": "About Dev Panchala Sewa Trust",
+    "hero_subtitle": "A grassroots non-profit dedicated to Education, Environmental Stewardship, and Social Welfare across Jammu & Kashmir.",
+    "hero_image": "/images/indian-hero.jpg",
+    "story_heading": "Who We Are & Our Purpose",
+    "story_body": "Dev Panchala Sewa Trust (J&K) was established to bridge critical gaps in rural education, Himalayan environmental conservation, and community healthcare. Working directly alongside villages, schools, youth groups, and partner organizations, our mission is grounded in empathy, local ownership, and complete transparency.",
+    "story_image": "/images/indian-shiksha.jpg",
+    "vision": "An empowered, literate, and ecologically thriving Jammu & Kashmir where every child learns with dignity and every family lives in health and security.",
+    "mission": "To deliver sustained grassroots impact through evening learning hubs (Shiksha), native afforestation and clean water drives (Paryavaran), and inclusive social relief camps (Samajik Gatividhiyan).",
+    "core_values": [
+      {
+        "title": "Transparency & Integrity",
+        "description": "Every community drive, resource, and outcome is documented openly for our supporters and local stakeholders."
+      },
+      {
+        "title": "Grassroots Participation",
+        "description": "We co-design solutions with village elders, teachers, parents, and youth volunteers for lasting impact."
+      },
+      {
+        "title": "Sustainability",
+        "description": "From tree guards and spring care to student mentorship, we commit to long-term follow-through."
+      }
+    ]
+  },
+  "founder_page": {
+    "hero_title": "Our Founder",
+    "hero_subtitle": "Driven by the belief that lasting social change begins at the grassroots level.",
+    "bio_heading": "A Journey Dedicated to Community Service",
+    "bio_body": "Our founder envisioned Dev Panchala Sewa Trust (J&K) as a platform where compassion meets structured community action. Seeing rural children struggle for study materials, hillsides losing green cover, and elderly families lacking winter relief inspired a movement powered by local youth and socially responsible partners.",
+    "vision_note": "When communities unite around education, nature, and dignity, no challenge is too large to overcome.",
+    "achievements": [
+      { "text": "Established community learning centers supporting 4,200+ rural students across J&K" },
+      { "text": "Mobilized 18,500+ native Himalayan sapling plantations with local youth volunteers" },
+      { "text": "Organized 140+ health checkup, blood donation, and winter relief camps" }
+    ]
+  },
+  "initiatives_page": {
+    "hero_title": "Our Initiatives",
+    "hero_subtitle": "Focused grassroots programs creating measurable change across Education, Environment, and Social Welfare.",
+    "hero_image": "/images/indian-paryavaran.jpg",
+    "items": [
+      {
+        "category": "Education",
+        "title": "Shiksha Kendra & School Kits",
+        "short_desc": "Evening learning centers, textbooks, uniforms, solar lamps, and mentorship for rural students.",
+        "full_desc": "Our Shiksha initiative bridges foundational learning gaps in underserved villages by operating evening study hubs, distributing annual book and stationery kits, and guiding first-generation learners toward higher education.",
+        "image": "/images/indian-shiksha.jpg",
+        "highlight": "4,200+ Students Supported"
+      },
+      {
+        "category": "Environment",
+        "title": "Green Himalaya Plantation Drive",
+        "short_desc": "Native deodar and fruit sapling plantations, spring restoration, and zero-plastic village campaigns.",
+        "full_desc": "Working with schools and panchayats, our Paryavaran wing plants native saplings with protective guards, tracks survival across seasons, restores local water springs, and raises climate awareness.",
+        "image": "/images/indian-paryavaran.jpg",
+        "highlight": "18,500+ Native Saplings Planted"
+      },
+      {
+        "category": "Social Welfare",
+        "title": "Arogya & Winter Relief Camps",
+        "short_desc": "Free medical checkups, blood donation drives, warm winter blankets, and women skill workshops.",
+        "full_desc": "Our Samajik Gatividhiyan team delivers primary healthcare checkups, emergency relief kits, and livelihood empowerment workshops directly to remote families across Jammu & Kashmir.",
+        "image": "/images/indian-samajik.jpg",
+        "highlight": "140+ Community Camps Completed"
+      }
+    ]
+  },
+  "team_page": {
+    "hero_title": "Our Team",
+    "hero_subtitle": "Meet the dedicated trustees, coordinators, and field volunteers driving grassroots change across J&K.",
+    "hero_image": "/images/indian-hero.jpg",
+    "members": [
+      {
+        "name": "Dev Panchala Managing Trustee",
+        "role": "Founder & Managing Trustee",
+        "group": "Leadership",
+        "photo": "/images/indian-trustee.jpg",
+        "bio": "Leads Trust governance, strategic partnerships, and long-term rural development programs across Jammu & Kashmir."
+      },
+      {
+        "name": "Education Program Lead",
+        "role": "Coordinator — Shiksha Wing",
+        "group": "Core Team",
+        "photo": "/images/indian-shiksha.jpg",
+        "bio": "Oversees village learning centers, student scholarship cohorts, and annual school kit distribution drives."
+      },
+      {
+        "name": "Environment & Field Lead",
+        "role": "Coordinator — Paryavaran Wing",
+        "group": "Core Team",
+        "photo": "/images/indian-paryavaran.jpg",
+        "bio": "Coordinates native tree plantation campaigns, local spring conservation, and school eco-clubs."
+      },
+      {
+        "name": "Community Outreach Volunteers",
+        "role": "Field Operations — Samajik Wing",
+        "group": "Field Volunteers",
+        "photo": "/images/indian-samajik.jpg",
+        "bio": "Dedicated youth volunteers running health camps, winter blanket drives, and rapid community support."
+      }
+    ]
+  },
+  "marathon_page": {
+    "hero_title": "Trust Awareness Marathon",
+    "hero_subtitle": "Running together for Education, Green Hills, and a Drug-Free Healthy Youth across Jammu & Kashmir.",
+    "hero_image": "/images/indian-hero.jpg",
+    "event_date": "Annual Community Edition",
+    "location": "Jammu & Kashmir, India",
+    "description": "Our flagship community marathon brings together students, athletes, families, and local institutions to promote physical fitness, environmental conservation, drug-free youth leadership, and access to quality education.",
+    "stats": [
+      { "label": "Participants", "value": "1,500+" },
+      { "label": "Route Categories", "value": "5K / 10K" },
+      { "label": "Youth Runners", "value": "800+" },
+      { "label": "Partner Schools", "value": "25+" }
+    ],
+    "highlights": [
+      {
+        "title": "Run for Shiksha",
+        "description": "Every community run raises awareness and volunteers for rural evening learning centers."
+      },
+      {
+        "title": "Zero-Waste Green Route",
+        "description": "Refillable hydration stations and volunteer clean-up teams keep the entire route plastic-free."
+      },
+      {
+        "title": "Youth Fitness & Health Pledge",
+        "description": "Participants take a collective pledge for mental wellness, sports, and a drug-free society."
+      }
+    ],
+    "gallery": [
+      { "title": "Youth Runners & Volunteers", "image": "/images/indian-hero.jpg" },
+      { "title": "Green Route Awareness", "image": "/images/indian-paryavaran.jpg" }
+    ]
+  },
+  "youth_engagement_page": {
+    "hero_title": "Youth Engagement",
+    "hero_subtitle": "Empowering students and young changemakers to lead education, green action, and social service.",
+    "hero_image": "/images/indian-paryavaran.jpg",
+    "description": "Youth are at the heart of Dev Panchala Sewa Trust. Through weekend teaching fellowships, campus eco-clubs, plantation drives, and community event leadership, we equip young people with real-world service experience and civic responsibility.",
+    "stats": [
+      { "label": "Active Youth Volunteers", "value": "620+" },
+      { "label": "Campus & Club Drives", "value": "45+" },
+      { "label": "Teaching Fellows", "value": "120+" },
+      { "label": "Service Hours Logged", "value": "15,000+" }
+    ],
+    "programs": [
+      {
+        "title": "Weekend Shiksha Teaching Fellows",
+        "description": "College students mentor rural schoolchildren in foundational literacy, science, and digital skills.",
+        "image": "/images/indian-shiksha.jpg"
+      },
+      {
+        "title": "Eco-Youth Plantation Brigades",
+        "description": "Student teams adopt hillside saplings, organize spring cleanups, and lead plastic-free rallies.",
+        "image": "/images/indian-paryavaran.jpg"
+      },
+      {
+        "title": "Community Camp Volunteers",
+        "description": "Youth volunteers assist doctors and elders during health checkups and winter relief drives.",
+        "image": "/images/indian-samajik.jpg"
+      }
+    ],
+    "gallery": [
+      { "title": "Student Mentorship Drive", "image": "/images/indian-shiksha.jpg" },
+      { "title": "Youth Plantation Brigade", "image": "/images/indian-paryavaran.jpg" }
+    ]
+  }
 }

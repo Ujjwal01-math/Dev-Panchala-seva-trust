@@ -16,62 +16,80 @@ export interface PublicGalleryCategory {
   photos: (PublicMedia & { createdAt: string })[];
 }
 
-interface RawPhoto {
+export interface AboutPageData {
+  heroTitle: string;
+  heroSubtitle: string;
+  heroImage: string;
+  storyHeading: string;
+  storyBody: string;
+  storyImage: string;
+  vision: string;
+  mission: string;
+  coreValues: { title: string; description: string }[];
+}
+
+export interface FounderPageData {
+  heroTitle: string;
+  heroSubtitle: string;
+  bioHeading: string;
+  bioBody: string;
+  visionNote: string;
+  achievements: string[];
+}
+
+export interface InitiativeItem {
+  id: number;
+  category: "Education" | "Environment" | "Social Welfare";
   title: string;
+  shortDesc: string;
+  fullDesc: string;
   image: string;
-  alt_text?: string;
-  date?: string;
+  highlight: string;
 }
 
-interface RawGalleryCategory {
-  name: string;
-  description?: string;
-  photos?: RawPhoto[];
+export interface InitiativesPageData {
+  heroTitle: string;
+  heroSubtitle: string;
+  heroImage: string;
+  items: InitiativeItem[];
 }
 
-interface RawProgram {
-  slug: string;
-  title: string;
-  hindi_title?: string;
-  category: string;
-  short_desc: string;
-  full_desc: string;
-  image: string;
-  icon_name?: string;
-  is_active?: boolean;
-}
-
-interface RawImpactStat {
-  label: string;
-  value: string;
-  suffix?: string;
-  icon_name?: string;
-}
-
-interface RawTrustee {
+export interface TeamMemberItem {
+  id: number;
   name: string;
   role: string;
+  group: string;
   photo: string;
-  message: string;
+  bio: string;
 }
 
-interface RawSupporter {
-  name: string;
-  category?: string;
-  logo?: string;
-  website?: string;
+export interface TeamPageData {
+  heroTitle: string;
+  heroSubtitle: string;
+  heroImage: string;
+  members: TeamMemberItem[];
 }
 
-interface RawStory {
-  slug: string;
-  title: string;
-  category: string;
-  excerpt: string;
-  content: string;
-  cover_image: string;
-  author_name?: string;
-  published_at?: string;
-  is_published?: boolean;
+export interface MarathonPageData {
+  heroTitle: string;
+  heroSubtitle: string;
+  heroImage: string;
+  eventDate: string;
+  location: string;
+  description: string;
+  stats: { label: string; value: string }[];
+  highlights: { title: string; description: string }[];
+  gallery: { title: string; image: string }[];
+}
+
+export interface YouthEngagementPageData {
+  heroTitle: string;
+  heroSubtitle: string;
+  heroImage: string;
+  description: string;
+  stats: { label: string; value: string }[];
+  programs: { title: string; description: string; image: string }[];
+  gallery: { title: string; image: string }[];
 }
 
 interface RawSiteSettings {
@@ -112,12 +130,100 @@ interface RawSiteSettings {
   instagram_url?: string;
   youtube_url?: string;
   linkedin_url?: string;
-  impact_stats?: RawImpactStat[];
-  programs?: RawProgram[];
-  gallery_categories?: RawGalleryCategory[];
-  trustees?: RawTrustee[];
-  supporters?: RawSupporter[];
-  stories?: RawStory[];
+  impact_stats?: { label: string; value: string; suffix?: string; icon_name?: string }[];
+  programs?: {
+    slug: string;
+    title: string;
+    hindi_title?: string;
+    category: string;
+    short_desc: string;
+    full_desc: string;
+    image: string;
+    icon_name?: string;
+    is_active?: boolean;
+  }[];
+  gallery_categories?: {
+    name: string;
+    description?: string;
+    photos?: { title: string; image: string; alt_text?: string; date?: string }[];
+  }[];
+  trustees?: { name: string; role: string; photo: string; message: string }[];
+  supporters?: { name: string; category?: string; logo?: string; website?: string }[];
+  stories?: {
+    slug: string;
+    title: string;
+    category: string;
+    excerpt: string;
+    content: string;
+    cover_image: string;
+    author_name?: string;
+    published_at?: string;
+    is_published?: boolean;
+  }[];
+  about_page?: {
+    hero_title?: string;
+    hero_subtitle?: string;
+    hero_image?: string;
+    story_heading?: string;
+    story_body?: string;
+    story_image?: string;
+    vision?: string;
+    mission?: string;
+    core_values?: { title: string; description: string }[];
+  };
+  founder_page?: {
+    hero_title?: string;
+    hero_subtitle?: string;
+    bio_heading?: string;
+    bio_body?: string;
+    vision_note?: string;
+    achievements?: { text: string }[];
+  };
+  initiatives_page?: {
+    hero_title?: string;
+    hero_subtitle?: string;
+    hero_image?: string;
+    items?: {
+      category?: string;
+      title: string;
+      short_desc: string;
+      full_desc?: string;
+      image: string;
+      highlight?: string;
+    }[];
+  };
+  team_page?: {
+    hero_title?: string;
+    hero_subtitle?: string;
+    hero_image?: string;
+    members?: {
+      name: string;
+      role: string;
+      group?: string;
+      photo: string;
+      bio: string;
+    }[];
+  };
+  marathon_page?: {
+    hero_title?: string;
+    hero_subtitle?: string;
+    hero_image?: string;
+    event_date?: string;
+    location?: string;
+    description?: string;
+    stats?: { label: string; value: string }[];
+    highlights?: { title: string; description: string }[];
+    gallery?: { title: string; image: string }[];
+  };
+  youth_engagement_page?: {
+    hero_title?: string;
+    hero_subtitle?: string;
+    hero_image?: string;
+    description?: string;
+    stats?: { label: string; value: string }[];
+    programs?: { title: string; description: string; image: string }[];
+    gallery?: { title: string; image: string }[];
+  };
 }
 
 function toCategorySlug(name: string, index: number): string {
@@ -128,16 +234,7 @@ function toCategorySlug(name: string, index: number): string {
   return slug || `category-${index + 1}`;
 }
 
-export function getPublicSiteData(): {
-  settings: PublicSettings;
-  programs: PublicProgram[];
-  stats: PublicStat[];
-  galleryCategories: PublicGalleryCategory[];
-  media: (PublicMedia & { createdAt: string })[];
-  trustees: PublicTrustee[];
-  supporters: PublicSupporter[];
-  blogs: PublicBlog[];
-} {
+export function getPublicSiteData() {
   const data = siteSettingsJson as RawSiteSettings;
 
   const settings: PublicSettings = {
@@ -211,12 +308,7 @@ export function getPublicSiteData(): {
         altText: photo.alt_text || photo.title,
         createdAt: photo.date || "2026-12-01T10:00:00.000Z",
       }));
-      return {
-        id,
-        name: cat.name,
-        description: cat.description || "",
-        photos,
-      };
+      return { id, name: cat.name, description: cat.description || "", photos };
     }
   );
 
@@ -254,6 +346,95 @@ export function getPublicSiteData(): {
       publishedAt: b.published_at || "2026-12-01T10:00:00.000Z",
     }));
 
+  const aboutPage: AboutPageData = {
+    heroTitle: data.about_page?.hero_title || `About ${data.ngo_name}`,
+    heroSubtitle: data.about_page?.hero_subtitle || data.tagline,
+    heroImage: data.about_page?.hero_image || data.hero_image,
+    storyHeading: data.about_page?.story_heading || data.about_title,
+    storyBody: data.about_page?.story_body || data.about_description,
+    storyImage: data.about_page?.story_image || "/images/indian-shiksha.jpg",
+    vision:
+      data.about_page?.vision ||
+      "An empowered, educated, and green Jammu & Kashmir where every family thrives with dignity.",
+    mission:
+      data.about_page?.mission ||
+      "Deliver measurable grassroots change across Education, Environment, and Social Welfare.",
+    coreValues: data.about_page?.core_values || [],
+  };
+
+  const founderPage: FounderPageData = {
+    heroTitle: data.founder_page?.hero_title || "Our Founder",
+    heroSubtitle:
+      data.founder_page?.hero_subtitle ||
+      "Driven by the belief that lasting social change begins at the grassroots.",
+    bioHeading: data.founder_page?.bio_heading || "A Journey of Service",
+    bioBody: data.founder_page?.bio_body || data.about_description,
+    visionNote: data.founder_page?.vision_note || data.founder_quote,
+    achievements: (data.founder_page?.achievements || []).map((a) => a.text),
+  };
+
+  const initiativesPage: InitiativesPageData = {
+    heroTitle: data.initiatives_page?.hero_title || "Our Initiatives",
+    heroSubtitle:
+      data.initiatives_page?.hero_subtitle ||
+      "Programs focused on Education, Environment, and Social Welfare.",
+    heroImage: data.initiatives_page?.hero_image || "/images/indian-paryavaran.jpg",
+    items: (data.initiatives_page?.items || []).map((item, idx) => ({
+      id: idx + 1,
+      category:
+        item.category === "Environment" || item.category === "Social Welfare"
+          ? item.category
+          : "Education",
+      title: item.title,
+      shortDesc: item.short_desc,
+      fullDesc: item.full_desc || item.short_desc,
+      image: item.image,
+      highlight: item.highlight || "",
+    })),
+  };
+
+  const teamPage: TeamPageData = {
+    heroTitle: data.team_page?.hero_title || "Our Team",
+    heroSubtitle:
+      data.team_page?.hero_subtitle ||
+      "Meet the dedicated people behind Dev Panchala Sewa Trust.",
+    heroImage: data.team_page?.hero_image || data.hero_image,
+    members: (data.team_page?.members || []).map((m, idx) => ({
+      id: idx + 1,
+      name: m.name,
+      role: m.role,
+      group: m.group || "Core Team",
+      photo: m.photo,
+      bio: m.bio,
+    })),
+  };
+
+  const marathonPage: MarathonPageData = {
+    heroTitle: data.marathon_page?.hero_title || "Community Marathon",
+    heroSubtitle:
+      data.marathon_page?.hero_subtitle ||
+      "Running together for Education, Green Hills, and Youth Wellness.",
+    heroImage: data.marathon_page?.hero_image || data.hero_image,
+    eventDate: data.marathon_page?.event_date || "Annual Edition",
+    location: data.marathon_page?.location || "Jammu & Kashmir, India",
+    description: data.marathon_page?.description || "",
+    stats: data.marathon_page?.stats || [],
+    highlights: data.marathon_page?.highlights || [],
+    gallery: data.marathon_page?.gallery || [],
+  };
+
+  const youthEngagementPage: YouthEngagementPageData = {
+    heroTitle: data.youth_engagement_page?.hero_title || "Youth Engagement",
+    heroSubtitle:
+      data.youth_engagement_page?.hero_subtitle ||
+      "Empowering young changemakers across Jammu & Kashmir.",
+    heroImage: data.youth_engagement_page?.hero_image || "/images/indian-paryavaran.jpg",
+    description: data.youth_engagement_page?.description || "",
+    stats: data.youth_engagement_page?.stats || [],
+    programs: data.youth_engagement_page?.programs || [],
+    gallery: data.youth_engagement_page?.gallery || [],
+  };
+
   return {
     settings,
     programs,
@@ -263,5 +444,11 @@ export function getPublicSiteData(): {
     trustees,
     supporters,
     blogs,
+    aboutPage,
+    founderPage,
+    initiativesPage,
+    teamPage,
+    marathonPage,
+    youthEngagementPage,
   };
 }

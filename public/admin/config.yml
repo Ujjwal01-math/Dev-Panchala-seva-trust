@@ -154,3 +154,141 @@ collections:
               - { label: "Author Name", name: "author_name", widget: "string", default: "Editorial Team" }
               - { label: "Published Date", name: "published_at", widget: "datetime" }
               - { label: "Published", name: "is_published", widget: "boolean", default: true }
+
+          - label: "About Us Page"
+            name: "about_page"
+            widget: "object"
+            fields:
+              - { label: "Hero Title", name: "hero_title", widget: "string", default: "About Us" }
+              - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+              - { label: "Hero Banner Photo", name: "hero_image", widget: "image" }
+              - { label: "Story Heading", name: "story_heading", widget: "string" }
+              - { label: "Story Description", name: "story_body", widget: "text" }
+              - { label: "Story Photo", name: "story_image", widget: "image" }
+              - { label: "Our Vision", name: "vision", widget: "text" }
+              - { label: "Our Mission", name: "mission", widget: "text" }
+              - label: "Core Values"
+                name: "core_values"
+                widget: "list"
+                fields:
+                  - { label: "Value Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+
+          - label: "Our Founder Page"
+            name: "founder_page"
+            widget: "object"
+            fields:
+              - { label: "Hero Title", name: "hero_title", widget: "string", default: "Our Founder" }
+              - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+              - { label: "Biography Heading", name: "bio_heading", widget: "string" }
+              - { label: "Full Biography", name: "bio_body", widget: "text" }
+              - { label: "Vision Note", name: "vision_note", widget: "text" }
+              - label: "Key Milestones / Achievements"
+                name: "achievements"
+                widget: "list"
+                fields:
+                  - { label: "Milestone", name: "text", widget: "string" }
+
+          - label: "Initiatives Page (Education, Environment, Social Welfare)"
+            name: "initiatives_page"
+            widget: "object"
+            fields:
+              - { label: "Hero Title", name: "hero_title", widget: "string", default: "Our Initiatives" }
+              - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+              - { label: "Hero Banner Photo", name: "hero_image", widget: "image" }
+              - label: "Initiatives List"
+                name: "items"
+                label_singular: "Initiative"
+                widget: "list"
+                summary: "{{fields.category}} — {{fields.title}}"
+                fields:
+                  - label: "Category"
+                    name: "category"
+                    widget: "select"
+                    options: ["Education", "Environment", "Social Welfare"]
+                    default: "Education"
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Short Description", name: "short_desc", widget: "text" }
+                  - { label: "Full Description", name: "full_desc", widget: "text" }
+                  - { label: "Photo", name: "image", widget: "image" }
+                  - { label: "Impact Highlight", name: "highlight", widget: "string", required: false }
+
+          - label: "Team Page"
+            name: "team_page"
+            widget: "object"
+            fields:
+              - { label: "Hero Title", name: "hero_title", widget: "string", default: "Our Team" }
+              - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+              - { label: "Hero Banner Photo", name: "hero_image", widget: "image" }
+              - label: "Team Members"
+                name: "members"
+                label_singular: "Team Member"
+                widget: "list"
+                summary: "{{fields.name}} — {{fields.role}}"
+                fields:
+                  - { label: "Full Name", name: "name", widget: "string" }
+                  - { label: "Role / Designation", name: "role", widget: "string" }
+                  - label: "Group"
+                    name: "group"
+                    widget: "select"
+                    options: ["Leadership", "Core Team", "Field Volunteers"]
+                    default: "Core Team"
+                  - { label: "Photo", name: "photo", widget: "image" }
+                  - { label: "Description / Bio", name: "bio", widget: "text" }
+
+          - label: "Events — Marathon Page"
+            name: "marathon_page"
+            widget: "object"
+            fields:
+              - { label: "Hero Title", name: "hero_title", widget: "string", default: "Community Marathon" }
+              - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+              - { label: "Hero Banner Photo", name: "hero_image", widget: "image" }
+              - { label: "Event Date / Season", name: "event_date", widget: "string" }
+              - { label: "Location", name: "location", widget: "string" }
+              - { label: "Event Description", name: "description", widget: "text" }
+              - label: "Marathon Stats"
+                name: "stats"
+                widget: "list"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Value", name: "value", widget: "string" }
+              - label: "Event Highlights"
+                name: "highlights"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+              - label: "Marathon Photos"
+                name: "gallery"
+                widget: "list"
+                fields:
+                  - { label: "Caption", name: "title", widget: "string" }
+                  - { label: "Photo", name: "image", widget: "image" }
+
+          - label: "Outreach — Youth Engagement Page"
+            name: "youth_engagement_page"
+            widget: "object"
+            fields:
+              - { label: "Hero Title", name: "hero_title", widget: "string", default: "Youth Engagement" }
+              - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+              - { label: "Hero Banner Photo", name: "hero_image", widget: "image" }
+              - { label: "Overview Description", name: "description", widget: "text" }
+              - label: "Engagement Stats"
+                name: "stats"
+                widget: "list"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Value", name: "value", widget: "string" }
+              - label: "Youth Programs"
+                name: "programs"
+                widget: "list"
+                fields:
+                  - { label: "Program Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Photo", name: "image", widget: "image" }
+              - label: "Outreach Photos"
+                name: "gallery"
+                widget: "list"
+                fields:
+                  - { label: "Caption", name: "title", widget: "string" }
+                  - { label: "Photo", name: "image", widget: "image" }
