@@ -33,7 +33,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' https://github.com https://api.github.com https://raw.githubusercontent.com https://unpkg.com",
+      "connect-src 'self' data: blob: https://github.com https://api.github.com https://raw.githubusercontent.com https://unpkg.com",
       "frame-src 'self' https://github.com",
       "object-src 'none'",
       "base-uri 'self'",
