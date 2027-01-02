@@ -92,16 +92,23 @@ export interface YouthEngagementPageData {
   gallery: { title: string; image: string }[];
 }
 
+export interface BankDetailsData {
+  accountName: string;
+  accountNumber: string;
+  upiId: string;
+  bankName: string;
+  ifscCode: string;
+  branch: string;
+  qrCodeImage: string;
+}
+
 export interface DonatePageData {
   heroTitle: string;
   heroSubtitle: string;
   heroImage: string;
-  upiId: string;
-  qrCodeImage: string;
-  bankName: string;
-  accountName: string;
-  accountNumber: string;
-  ifscCode: string;
+  appealImage: string;
+  appealTitle: string;
+  appealDescription: string;
   note: string;
   impactTiers: { amount: string; title: string; description: string }[];
 }
@@ -238,10 +245,22 @@ interface RawSiteSettings {
     programs?: { title: string; description: string; image: string }[];
     gallery?: { title: string; image: string }[];
   };
+  bank_details?: {
+    account_name?: string;
+    account_number?: string;
+    upi_id?: string;
+    bank_name?: string;
+    ifsc_code?: string;
+    branch?: string;
+    qr_code_image?: string;
+  };
   donate_page?: {
     hero_title?: string;
     hero_subtitle?: string;
     hero_image?: string;
+    appeal_image?: string;
+    appeal_title?: string;
+    appeal_description?: string;
     upi_id?: string;
     qr_code_image?: string;
     bank_name?: string;
@@ -462,18 +481,34 @@ export function getPublicSiteData() {
     gallery: data.youth_engagement_page?.gallery || [],
   };
 
+  const bankDetails: BankDetailsData = {
+    accountName:
+      data.bank_details?.account_name ||
+      data.donate_page?.account_name ||
+      data.ngo_name,
+    accountNumber:
+      data.bank_details?.account_number ||
+      data.donate_page?.account_number ||
+      "",
+    upiId: data.bank_details?.upi_id || data.donate_page?.upi_id || "",
+    bankName:
+      data.bank_details?.bank_name || data.donate_page?.bank_name || "",
+    ifscCode:
+      data.bank_details?.ifsc_code || data.donate_page?.ifsc_code || "",
+    branch: data.bank_details?.branch || "",
+    qrCodeImage:
+      data.bank_details?.qr_code_image || data.donate_page?.qr_code_image || "",
+  };
+
   const donatePage: DonatePageData = {
     heroTitle: data.donate_page?.hero_title || "Support Our Mission",
     heroSubtitle:
       data.donate_page?.hero_subtitle ||
       "Contribute to Education, Environment, and Social Welfare across Jammu & Kashmir.",
     heroImage: data.donate_page?.hero_image || "/images/indian-shiksha.jpg",
-    upiId: data.donate_page?.upi_id || "",
-    qrCodeImage: data.donate_page?.qr_code_image || "",
-    bankName: data.donate_page?.bank_name || "",
-    accountName: data.donate_page?.account_name || data.ngo_name,
-    accountNumber: data.donate_page?.account_number || "",
-    ifscCode: data.donate_page?.ifsc_code || "",
+    appealImage: data.donate_page?.appeal_image || "",
+    appealTitle: data.donate_page?.appeal_title || "Why Your Support Matters",
+    appealDescription: data.donate_page?.appeal_description || "",
     note:
       data.donate_page?.note ||
       "Every pledge receives an instant reference code. Our team will share verified receipt details.",
@@ -495,6 +530,7 @@ export function getPublicSiteData() {
     teamPage,
     marathonPage,
     youthEngagementPage,
+    bankDetails,
     donatePage,
   };
 }

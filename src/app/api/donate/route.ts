@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
   const amount = typeof body.amount === "number" ? Math.round(body.amount) : 0;
   const notes = typeof body.notes === "string" ? body.notes.trim() : "";
 
-  if (donorName.length < 2 || !donorEmail.includes("@") || !Number.isFinite(amount) || amount < 50) {
+  if (donorName.length < 2 || !donorEmail.includes("@") || !Number.isFinite(amount) || amount < 1) {
     return NextResponse.json(
       { ok: false, error: "Please enter a valid name, email, and donation amount." },
       { status: 400 }

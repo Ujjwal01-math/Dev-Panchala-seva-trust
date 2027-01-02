@@ -1,22 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Heart, ShieldCheck } from "lucide-react";
+import QRCode from "qrcode";
+import { Check, CheckCircle2, Copy, Heart, QrCode, ShieldCheck, Smartphone } from "lucide-react";
 
 interface DonationWidgetProps {
-  causes: string[];
   primaryColor: string;
   secondaryColor: string;
+  upiId: string;
+  accountName: string;
+  staticQrImage?: string;
 }
 
-const PRESETS_INR = [500, 1500, 5000, 15000];
+const PRESETS_INR = [100, 500, 1500, 5000];
 const PRESETS_USD = [25, 50, 100, 250];
 
-export function DonationWidget({ causes, primaryColor, secondaryColor }: DonationWidgetProps) {
-  const [selectedCause, setSelectedCause] = useState(causes[0] || "Education (Shiksha)");
+export function DonationWidget({
+  primaryColor,
+  secondaryColor,
+  upiId,
+  accountName,
+  staticQrImage,
+}: DonationWidgetProps) {
   const [frequency, setFrequency] = useState<"one_time" | "monthly">("one_time");
   const [citizenship, setCitizenship] = useState<"indian" | "foreign">("indian");
-  const [amount, setAmount] = useState<number>(1500);
+  const [amount, setAmount] = useState<number>(500);
   const [customAmount, setCustomAmount] = useState<string>("");
   const [donorName, setDonorName] = useState("");
   const [donorEmail, setDonorEmail] = useState("");
@@ -24,12 +32,14 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [copiedUpi, setCopiedUpi] = useState(false);
   const [receipt, setReceipt] = useState<{
     receiptCode: string;
     amount: number;
     currency: string;
-    cause: string;
     frequency: string;
+    upiUrl: string;
+    qrDataUrl: string;
   } | null>(null);
 
   const currency = citizenship === "indian" ? "INR" : "USD";
@@ -40,17 +50,29 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
   function handleCitizenshipSwitch(next: "indian" | "foreign") {
     setCitizenship(next);
     setCustomAmount("");
-    setAmount(next === "indian" ? 1500 : 50);
+    setAmount(next === "indian" ? 500 : 50);
+  }
+
+  async function copyUpi() {
+    if (!upiId) return;
+    try {
+      await navigator.clipboard.writeText(upiId);
+      setCopiedUpi(true);
+      setTimeout(() => setCopiedUpi(false), 1800);
+    } catch {
+      // Ignore clipboard failures
+    }
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    if (!Number.isFinite(finalAmount) || finalAmount < 50) {
-      setError(`Minimum contribution amount is ${symbol}50.`);
+    if (!Number.isFinite(finalAmount) || finalAmount < 1) {
+      setError(`Please enter a valid amount (minimum ${symbol}1).`);
       return;
     }
 
+    const roundedAmount = Math.round(finalAmount);
     setSubmitting(true);
     try {
       const res = await fetch("/api/donate", {
@@ -60,9 +82,9 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
           donorName,
           donorEmail,
           donorPhone,
-          cause: selectedCause,
+          cause: "General Support",
           frequency,
-          amount: Math.round(finalAmount),
+          amount: roundedAmount,
           currency,
           citizenship,
           notes,
@@ -70,16 +92,44 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
-        setError(data.error || "Could not submit pledge.");
-      } else {
-        setReceipt(data.data);
-        setDonorName("");
-        setDonorEmail("");
-        setDonorPhone("");
-        setNotes("");
+        setError(data.error || "Could not proceed with donation.");
+        return;
       }
+
+      const receiptCode: string = data.data.receiptCode;
+      let upiUrl = "";
+      let qrDataUrl = "";
+
+      if (currency === "INR" && upiId.trim()) {
+        const params = new URLSearchParams({
+          pa: upiId.trim(),
+          pn: (accountName || "Dev Panchala Sewa Trust").trim(),
+          am: String(roundedAmount),
+          cu: "INR",
+          tn: `Donation ${receiptCode}`,
+        });
+        upiUrl = `upi://pay?${params.toString()}`;
+        qrDataUrl = await QRCode.toDataURL(upiUrl, {
+          width: 260,
+          margin: 2,
+          color: { dark: "#0F172A", light: "#FFFFFF" },
+        });
+      }
+
+      setReceipt({
+        receiptCode,
+        amount: roundedAmount,
+        currency,
+        frequency,
+        upiUrl,
+        qrDataUrl,
+      });
+      setDonorName("");
+      setDonorEmail("");
+      setDonorPhone("");
+      setNotes("");
     } catch {
-      setError("Network error while submitting pledge.");
+      setError("Network error while preparing your donation QR.");
     } finally {
       setSubmitting(false);
     }
@@ -95,7 +145,7 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
           >
             <Heart className="w-3.5 h-3.5" /> Direct Impact Giving
           </span>
-          <h3 className="text-2xl font-bold text-slate-900 mt-2">Support a Cause Today</h3>
+          <h3 className="text-2xl font-bold text-slate-900 mt-2">Donate Now</h3>
         </div>
         <div className="inline-flex rounded-xl bg-slate-100 p-1 text-sm font-semibold">
           <button
@@ -120,62 +170,105 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
       </div>
 
       {receipt ? (
-        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center">
-          <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
-          <h4 className="text-xl font-bold text-slate-900">Thank You for Your Pledge!</h4>
-          <p className="text-sm text-slate-600 mt-1">
-            Your support for <strong>{receipt.cause}</strong> has been recorded.
-          </p>
-          <div className="mt-4 inline-block rounded-xl bg-white px-5 py-3 border border-emerald-200 text-left">
-            <p className="text-xs uppercase tracking-wider text-slate-500">Reference Code</p>
-            <p className="text-lg font-mono font-bold text-emerald-700">{receipt.receiptCode}</p>
-            <p className="text-sm text-slate-700 mt-1">
-              Amount:{" "}
-              <strong>
-                {receipt.currency} {receipt.amount.toLocaleString()}
-              </strong>{" "}
-              ({receipt.frequency.replace("_", " ")})
+        <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-4">
+          <div className="space-y-1">
+            <CheckCircle2 className="w-11 h-11 text-emerald-600 mx-auto" />
+            <h4 className="text-xl font-extrabold text-slate-900">
+              Scan QR to Pay {receipt.currency === "INR" ? "₹" : "$"}
+              {receipt.amount.toLocaleString()}
+            </h4>
+            <p className="text-xs text-slate-600">
+              Reference Code:{" "}
+              <span className="font-mono font-bold text-emerald-800">{receipt.receiptCode}</span>
             </p>
           </div>
-          <div className="mt-5">
+
+          {receipt.qrDataUrl ? (
+            <div className="inline-flex flex-col items-center bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm space-y-3">
+              <img
+                src={receipt.qrDataUrl}
+                alt={`UPI QR Code for ₹${receipt.amount}`}
+                className="w-56 h-56 object-contain"
+              />
+              <div className="text-center space-y-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Amount Locked in QR
+                </p>
+                <p className="text-2xl font-extrabold text-slate-900">
+                  ₹{receipt.amount.toLocaleString()}
+                </p>
+                <p className="text-xs font-mono text-slate-600">{upiId}</p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <a
+                  href={receipt.upiUrl}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white shadow-sm"
+                  style={{ backgroundColor: secondaryColor }}
+                >
+                  <Smartphone className="w-4 h-4" /> Pay with UPI App
+                </a>
+                <button
+                  type="button"
+                  onClick={copyUpi}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700"
+                >
+                  {copiedUpi ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-600" /> Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" /> Copy UPI ID
+                    </>
+                  )}
+                </button>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Scan with PhonePe, Google Pay, Paytm, BHIM, or any UPI app.
+              </p>
+            </div>
+          ) : staticQrImage && receipt.currency === "INR" ? (
+            <div className="inline-flex flex-col items-center bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm space-y-2">
+              <img
+                src={staticQrImage}
+                alt="Trust UPI QR Code"
+                className="w-52 h-52 object-contain"
+              />
+              <p className="text-xs text-slate-600">
+                Please enter <strong>₹{receipt.amount.toLocaleString()}</strong> in your UPI app.
+              </p>
+            </div>
+          ) : (
+            <div className="rounded-xl bg-white border border-amber-200 p-4 text-xs text-amber-900 space-y-1">
+              <QrCode className="w-6 h-6 text-amber-600 mx-auto" />
+              <p className="font-bold">
+                {receipt.currency === "USD"
+                  ? "International transfer pledge received!"
+                  : "UPI ID is not configured yet."}
+              </p>
+              <p className="text-slate-600">
+                Please use the <strong>Bank Details</strong> box on this page to complete your{" "}
+                <strong>
+                  {receipt.currency} {receipt.amount.toLocaleString()}
+                </strong>{" "}
+                contribution.
+              </p>
+            </div>
+          )}
+
+          <div>
             <button
               type="button"
               onClick={() => setReceipt(null)}
               className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white"
               style={{ backgroundColor: primaryColor }}
             >
-              Make Another Contribution
+              Make Another Donation
             </button>
           </div>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              Choose Focus Area
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {causes.map((cause) => {
-                const active = selectedCause === cause;
-                return (
-                  <button
-                    key={cause}
-                    type="button"
-                    onClick={() => setSelectedCause(cause)}
-                    className={`px-3.5 py-2 rounded-xl text-sm font-semibold border transition ${
-                      active
-                        ? "text-white border-transparent shadow-sm"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                    }`}
-                    style={active ? { backgroundColor: primaryColor } : undefined}
-                  >
-                    {cause}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           <div className="flex flex-wrap items-center gap-4 text-sm">
             <label className="inline-flex items-center gap-2 cursor-pointer font-medium text-slate-700">
               <input
@@ -199,7 +292,7 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
-              Select Amount
+              Select or Enter Amount
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
               {presets.map((val) => {
@@ -227,7 +320,7 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
             </div>
             <input
               type="number"
-              min={50}
+              min={1}
               placeholder={`Or enter custom amount (${currency})`}
               value={customAmount}
               onChange={(e) => setCustomAmount(e.target.value)}
@@ -277,19 +370,18 @@ export function DonationWidget({ causes, primaryColor, secondaryColor }: Donatio
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 rounded-xl text-white font-bold text-base shadow-md hover:opacity-95 transition disabled:opacity-60"
+            className="w-full py-3.5 rounded-xl text-white font-bold text-base shadow-md hover:opacity-95 transition disabled:opacity-60 inline-flex items-center justify-center gap-2"
             style={{ backgroundColor: secondaryColor }}
           >
+            <QrCode className="w-5 h-5" />
             {submitting
-              ? "Processing..."
-              : `Pledge ${symbol}${Number.isFinite(finalAmount) ? finalAmount.toLocaleString() : "0"} (${
-                  frequency === "monthly" ? "Monthly" : "One Time"
-                })`}
+              ? "Generating QR..."
+              : `Donate ${symbol}${Number.isFinite(finalAmount) ? finalAmount.toLocaleString() : "0"} — Proceed to QR`}
           </button>
 
           <p className="flex items-center justify-center gap-1.5 text-xs text-slate-500">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            Protected with rate limiting and instant reference confirmation.
+            Instant UPI QR generated for your exact donation amount.
           </p>
         </form>
       )}

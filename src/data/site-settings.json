@@ -430,13 +430,23 @@
       }
     ]
   },
-  "donate_page": {
-    "qr_code_image": "",
+  "bank_details": {
+    "account_name": "Dev Panchala Sewa Trust J&K",
+    "account_number": "",
     "upi_id": "",
     "bank_name": "",
-    "note": "Every pledge receives an instant reference code. Our team will share verified receipt and payment confirmation details via email or WhatsApp.",
+    "ifsc_code": "",
+    "branch": "",
+    "qr_code_image": ""
+  },
+  "donate_page": {
     "hero_title": "Support Our Mission",
+    "hero_subtitle": "Your generosity empowers rural education, native Himalayan plantation drives, and community health camps across Jammu & Kashmir.",
     "hero_image": "/images/indian-shiksha.jpg",
+    "appeal_image": "/images/indian-samajik.jpg",
+    "appeal_title": "Help Us Reach More Families & Students in J&K",
+    "appeal_description": "Every contribution directly supports school kits for rural children, native Himalayan saplings, and community health & winter relief camps across underserved villages.",
+    "note": "Every pledge receives an instant reference code. Our team will share verified receipt and payment confirmation details via email or WhatsApp.",
     "impact_tiers": [
       {
         "amount": "₹500",
@@ -453,10 +463,6 @@
         "title": "Health & Winter Relief Support",
         "description": "Supports medical checkups and warm blankets for 10 families in remote villages."
       }
-    ],
-    "account_number": "",
-    "account_name": "Dev Panchala Sewa Trust J&K",
-    "hero_subtitle": "Your generosity empowers rural education, native Himalayan plantation drives, and community health camps across Jammu & Kashmir.",
-    "ifsc_code": ""
+    ]
   }
 }

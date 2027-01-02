@@ -1,19 +1,11 @@
-import { Building2, Heart, QrCode, ShieldCheck } from "lucide-react";
+import { Heart, ShieldCheck } from "lucide-react";
+import { BankDetailsBox } from "@/components/public/BankDetailsBox";
 import { DonationWidget } from "@/components/public/DonationWidget";
 import { SiteShell } from "@/components/public/SiteShell";
 import { getPublicSiteData } from "@/lib/site-data";
 
 export default function DonatePage() {
-  const { settings, programs, donatePage } = getPublicSiteData();
-
-  const causes =
-    programs.length > 0
-      ? programs.map((p) => p.title)
-      : ["Shiksha (Education)", "Paryavaran (Environment)", "Samajik Gatividhiyan (Social Welfare)"];
-
-  const hasBankDetails = Boolean(
-    donatePage.upiId || donatePage.qrCodeImage || donatePage.accountNumber
-  );
+  const { settings, bankDetails, donatePage } = getPublicSiteData();
 
   return (
     <SiteShell settings={settings}>
@@ -42,81 +34,90 @@ export default function DonatePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7">
-          <DonationWidget
-            causes={causes}
-            primaryColor={settings.primaryColor}
-            secondaryColor={settings.secondaryColor}
-          />
-        </div>
-
-        <div className="lg:col-span-5 space-y-5">
-          {/* Impact Tiers */}
-          {donatePage.impactTiers.length > 0 && (
-            <div className="rounded-3xl bg-white border border-slate-200 p-6 shadow-md space-y-4">
-              <h2 className="text-xl font-bold text-slate-900">How Your Contribution Helps</h2>
-              <div className="space-y-3 text-sm">
-                {donatePage.impactTiers.map((tier) => (
-                  <div
-                    key={tier.title}
-                    className="p-4 rounded-2xl bg-slate-50 border border-slate-200"
-                  >
-                    <p className="font-extrabold text-slate-900">
-                      <span style={{ color: settings.secondaryColor }}>{tier.amount}</span> —{" "}
-                      {tier.title}
-                    </p>
-                    <p className="text-slate-600 text-xs mt-1">{tier.description}</p>
-                  </div>
-                ))}
+      <section className="max-w-7xl mx-auto px-4 py-14 space-y-10">
+        {/* Appeal / Purpose Photo Card (Admin uploads why funds are needed) */}
+        {(donatePage.appealImage || donatePage.appealDescription) && (
+          <div className="rounded-3xl bg-white border border-slate-200 shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+            {donatePage.appealImage && (
+              <div className="lg:col-span-6 bg-slate-100 h-64 sm:h-80 lg:h-full">
+                <img
+                  src={donatePage.appealImage}
+                  alt={donatePage.appealTitle || "Donation appeal"}
+                  className="w-full h-full object-cover"
+                />
               </div>
-            </div>
-          )}
-
-          {/* Optional UPI / QR Code & Bank Transfer Details (editable from /admin/) */}
-          {hasBankDetails && (
-            <div className="rounded-3xl bg-white border border-slate-200 p-6 shadow-md space-y-4">
-              <div className="flex items-center gap-2">
-                <QrCode className="w-5 h-5" style={{ color: settings.primaryColor }} />
-                <h2 className="text-lg font-bold text-slate-900">Direct UPI &amp; Bank Transfer</h2>
-              </div>
-
-              {donatePage.qrCodeImage && (
-                <div className="text-center bg-slate-50 border border-slate-200 rounded-2xl p-4">
-                  <img
-                    src={donatePage.qrCodeImage}
-                    alt="UPI QR Code"
-                    className="w-48 h-48 mx-auto object-contain rounded-xl bg-white p-2 border border-slate-200"
-                  />
-                </div>
-              )}
-
-              {donatePage.upiId && (
-                <p className="text-sm bg-blue-50 border border-blue-100 rounded-xl px-4 py-2.5">
-                  <strong>UPI ID:</strong> <span className="font-mono">{donatePage.upiId}</span>
+            )}
+            <div
+              className={`${
+                donatePage.appealImage ? "lg:col-span-6" : "lg:col-span-12"
+              } p-6 sm:p-8 space-y-3`}
+            >
+              <span
+                className="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider text-white"
+                style={{ backgroundColor: settings.secondaryColor }}
+              >
+                Why We Are Raising Funds
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                {donatePage.appealTitle}
+              </h2>
+              {donatePage.appealDescription && (
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed whitespace-pre-wrap">
+                  {donatePage.appealDescription}
                 </p>
               )}
+            </div>
+          </div>
+        )}
 
-              {donatePage.accountNumber && (
-                <div className="text-sm space-y-1 bg-slate-50 border border-slate-200 rounded-xl p-4">
-                  <p className="font-bold flex items-center gap-1.5 text-slate-800 mb-1">
-                    <Building2 className="w-4 h-4" /> Bank Details
-                  </p>
-                  <p><strong>Account Name:</strong> {donatePage.accountName}</p>
-                  {donatePage.bankName && <p><strong>Bank:</strong> {donatePage.bankName}</p>}
-                  <p><strong>Account No:</strong> <span className="font-mono">{donatePage.accountNumber}</span></p>
-                  {donatePage.ifscCode && <p><strong>IFSC:</strong> <span className="font-mono">{donatePage.ifscCode}</span></p>}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Donation Form + Dynamic Amount-Locked UPI QR */}
+          <div className="lg:col-span-7">
+            <DonationWidget
+              primaryColor={settings.primaryColor}
+              secondaryColor={settings.secondaryColor}
+              upiId={bankDetails.upiId}
+              accountName={bankDetails.accountName}
+              staticQrImage={bankDetails.qrCodeImage}
+            />
+          </div>
+
+          {/* Right Column: Always-visible Bank Details Box + Impact Tiers */}
+          <div className="lg:col-span-5 space-y-5">
+            <BankDetailsBox
+              bankDetails={bankDetails}
+              primaryColor={settings.primaryColor}
+            />
+
+            {donatePage.impactTiers.length > 0 && (
+              <div className="rounded-3xl bg-white border border-slate-200 p-6 shadow-md space-y-4">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  How Your Contribution Helps
+                </h2>
+                <div className="space-y-3 text-sm">
+                  {donatePage.impactTiers.map((tier) => (
+                    <div
+                      key={tier.title}
+                      className="p-4 rounded-2xl bg-slate-50 border border-slate-200"
+                    >
+                      <p className="font-extrabold text-slate-900">
+                        <span style={{ color: settings.secondaryColor }}>{tier.amount}</span> —{" "}
+                        {tier.title}
+                      </p>
+                      <p className="text-slate-600 text-xs mt-1">{tier.description}</p>
+                    </div>
+                  ))}
                 </div>
-              )}
-            </div>
-          )}
+              </div>
+            )}
 
-          {donatePage.note && (
-            <div className="rounded-2xl bg-slate-900 text-slate-200 p-5 text-xs flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-              <p className="leading-relaxed">{donatePage.note}</p>
-            </div>
-          )}
+            {donatePage.note && (
+              <div className="rounded-2xl bg-slate-900 text-slate-200 p-5 text-xs flex items-start gap-2.5">
+                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <p className="leading-relaxed">{donatePage.note}</p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
     </SiteShell>
