@@ -429,5 +429,34 @@
         "image": "/images/indian-paryavaran.jpg"
       }
     ]
+  },
+  "donate_page": {
+    "hero_title": "Support Our Mission",
+    "hero_subtitle": "Your generosity empowers rural education, native Himalayan plantation drives, and community health camps across Jammu & Kashmir.",
+    "hero_image": "/images/indian-shiksha.jpg",
+    "upi_id": "",
+    "qr_code_image": "",
+    "bank_name": "",
+    "account_name": "Dev Panchala Sewa Trust J&K",
+    "account_number": "",
+    "ifsc_code": "",
+    "note": "Every pledge receives an instant reference code. Our team will share verified receipt and payment confirmation details via email or WhatsApp.",
+    "impact_tiers": [
+      {
+        "amount": "₹500",
+        "title": "School Kit for 1 Student",
+        "description": "Notebooks, textbooks, stationery, and a school bag for an underserved rural student."
+      },
+      {
+        "amount": "₹1,500",
+        "title": "15 Native Himalayan Saplings",
+        "description": "Includes protective tree guards and volunteer watering care across two seasons."
+      },
+      {
+        "amount": "₹5,000",
+        "title": "Health & Winter Relief Support",
+        "description": "Supports medical checkups and warm blankets for 10 families in remote villages."
+      }
+    ]
   }
 }

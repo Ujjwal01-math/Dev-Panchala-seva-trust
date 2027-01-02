@@ -201,11 +201,11 @@ export function SiteShell({ settings, children }: SiteShellProps) {
 
           <div className="hidden md:flex items-center gap-2.5">
             <Link
-              href="/messages"
+              href="/donate"
               className="px-4 py-2 rounded-xl text-sm font-bold text-white shadow-sm hover:opacity-95 transition"
               style={{ backgroundColor: settings.secondaryColor }}
             >
-              Join &amp; Support
+              Donate Now
             </Link>
           </div>
 
@@ -273,12 +273,12 @@ export function SiteShell({ settings, children }: SiteShellProps) {
 
             <div className="flex gap-2 pt-2 border-t border-slate-100">
               <Link
-                href="/messages"
+                href="/donate"
                 onClick={() => setMobileMenuOpen(false)}
                 className="flex-1 text-center py-2.5 rounded-xl text-white font-bold"
                 style={{ backgroundColor: settings.secondaryColor }}
               >
-                Join &amp; Support
+                Donate Now
               </Link>
             </div>
           </div>
@@ -316,6 +316,7 @@ export function SiteShell({ settings, children }: SiteShellProps) {
               <li><Link href="/events/marathon" className="hover:text-white">Marathon</Link></li>
               <li><Link href="/outreach/youth-engagement" className="hover:text-white">Youth Engagement</Link></li>
               <li><Link href="/gallery" className="hover:text-white">Photo Gallery</Link></li>
+              <li><Link href="/donate" className="hover:text-white">Donate &amp; Support</Link></li>
               <li><Link href="/messages" className="hover:text-white">Messages &amp; Volunteer</Link></li>
             </ul>
           </div>

@@ -92,6 +92,20 @@ export interface YouthEngagementPageData {
   gallery: { title: string; image: string }[];
 }
 
+export interface DonatePageData {
+  heroTitle: string;
+  heroSubtitle: string;
+  heroImage: string;
+  upiId: string;
+  qrCodeImage: string;
+  bankName: string;
+  accountName: string;
+  accountNumber: string;
+  ifscCode: string;
+  note: string;
+  impactTiers: { amount: string; title: string; description: string }[];
+}
+
 interface RawSiteSettings {
   ngo_name: string;
   regional_name: string;
@@ -223,6 +237,19 @@ interface RawSiteSettings {
     stats?: { label: string; value: string }[];
     programs?: { title: string; description: string; image: string }[];
     gallery?: { title: string; image: string }[];
+  };
+  donate_page?: {
+    hero_title?: string;
+    hero_subtitle?: string;
+    hero_image?: string;
+    upi_id?: string;
+    qr_code_image?: string;
+    bank_name?: string;
+    account_name?: string;
+    account_number?: string;
+    ifsc_code?: string;
+    note?: string;
+    impact_tiers?: { amount: string; title: string; description: string }[];
   };
 }
 
@@ -435,6 +462,24 @@ export function getPublicSiteData() {
     gallery: data.youth_engagement_page?.gallery || [],
   };
 
+  const donatePage: DonatePageData = {
+    heroTitle: data.donate_page?.hero_title || "Support Our Mission",
+    heroSubtitle:
+      data.donate_page?.hero_subtitle ||
+      "Contribute to Education, Environment, and Social Welfare across Jammu & Kashmir.",
+    heroImage: data.donate_page?.hero_image || "/images/indian-shiksha.jpg",
+    upiId: data.donate_page?.upi_id || "",
+    qrCodeImage: data.donate_page?.qr_code_image || "",
+    bankName: data.donate_page?.bank_name || "",
+    accountName: data.donate_page?.account_name || data.ngo_name,
+    accountNumber: data.donate_page?.account_number || "",
+    ifscCode: data.donate_page?.ifsc_code || "",
+    note:
+      data.donate_page?.note ||
+      "Every pledge receives an instant reference code. Our team will share verified receipt details.",
+    impactTiers: data.donate_page?.impact_tiers || [],
+  };
+
   return {
     settings,
     programs,
@@ -450,5 +495,6 @@ export function getPublicSiteData() {
     teamPage,
     marathonPage,
     youthEngagementPage,
+    donatePage,
   };
 }

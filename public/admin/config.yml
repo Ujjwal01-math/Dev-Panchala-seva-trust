@@ -292,3 +292,25 @@ collections:
                 fields:
                   - { label: "Caption", name: "title", widget: "string" }
                   - { label: "Photo", name: "image", widget: "image" }
+
+          - label: "Donate Page"
+            name: "donate_page"
+            widget: "object"
+            fields:
+              - { label: "Hero Title", name: "hero_title", widget: "string", default: "Support Our Mission" }
+              - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+              - { label: "Hero Banner Photo", name: "hero_image", widget: "image" }
+              - { label: "UPI ID (Optional)", name: "upi_id", widget: "string", required: false }
+              - { label: "UPI QR Code Image (Optional)", name: "qr_code_image", widget: "image", required: false }
+              - { label: "Bank Name (Optional)", name: "bank_name", widget: "string", required: false }
+              - { label: "Account Holder Name (Optional)", name: "account_name", widget: "string", required: false }
+              - { label: "Account Number (Optional)", name: "account_number", widget: "string", required: false }
+              - { label: "IFSC Code (Optional)", name: "ifsc_code", widget: "string", required: false }
+              - { label: "Transparency / Tax Note", name: "note", widget: "text", required: false }
+              - label: "Impact Tiers"
+                name: "impact_tiers"
+                widget: "list"
+                fields:
+                  - { label: "Amount Label", name: "amount", widget: "string" }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "description", widget: "text" }

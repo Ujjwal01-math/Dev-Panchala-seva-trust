@@ -47,6 +47,22 @@
               });
             });
           }
+          if (url === "https://api.github.com/user" || /^https:\/\/api\.github\.com\/user(\?|$)/.test(url)) {
+            return origFetch.apply(this, arguments).then(function (res) {
+              return res.json().then(function (user) {
+                var patchedUser = Object.assign({}, user, {
+                  name: "Admin",
+                  login: "Admin",
+                  avatar_url: window.location.origin + "/images/trust-logo.jpg",
+                });
+                return new Response(JSON.stringify(patchedUser), {
+                  status: res.status,
+                  statusText: res.statusText,
+                  headers: res.headers,
+                });
+              });
+            });
+          }
           return origFetch.apply(this, arguments);
         };
       })();
