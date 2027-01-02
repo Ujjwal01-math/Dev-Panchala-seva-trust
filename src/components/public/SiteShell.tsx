@@ -435,18 +435,46 @@ export function SiteShell({ settings, children }: SiteShellProps) {
         </div>
       )}
 
-      {/* Floating WhatsApp FAB */}
-      <a
-        href={`https://wa.me/${settings.whatsappNumber}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="WhatsApp Support"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full text-white font-bold text-sm shadow-xl hover:scale-105 transition"
-        style={{ backgroundColor: settings.accentColor }}
-      >
-        <MessageCircle className="w-5 h-5" />
-        <span className="hidden sm:inline">WhatsApp Trust</span>
-      </a>
+      {/* Floating Social & WhatsApp Action Buttons */}
+      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+        {settings.facebookUrl && (
+          <a
+            href={settings.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+            title="Follow on Facebook"
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xl hover:scale-105 transition"
+          >
+            <Facebook className="w-4 h-4" />
+            <span className="hidden sm:inline">Facebook</span>
+          </a>
+        )}
+        {settings.instagramUrl && (
+          <a
+            href={settings.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Follow on Instagram"
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-bold text-xs shadow-xl hover:scale-105 transition"
+          >
+            <Instagram className="w-4 h-4" />
+            <span className="hidden sm:inline">Instagram</span>
+          </a>
+        )}
+        <a
+          href={`https://wa.me/${settings.whatsappNumber}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp Support"
+          className="inline-flex items-center gap-2 px-4 py-3 rounded-full text-white font-bold text-sm shadow-xl hover:scale-105 transition"
+          style={{ backgroundColor: settings.accentColor }}
+        >
+          <MessageCircle className="w-5 h-5" />
+          <span className="hidden sm:inline">WhatsApp Trust</span>
+        </a>
+      </div>
     </div>
   );
 }
