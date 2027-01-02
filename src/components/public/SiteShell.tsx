@@ -3,7 +3,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import {
+  ChevronDown,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Menu,
+  MessageCircle,
+  Sparkles,
+  X,
+  Youtube,
+} from "lucide-react";
 import type { PublicSettings } from "@/components/public/PublicHomeClient";
 
 interface SiteShellProps {
@@ -304,6 +314,54 @@ export function SiteShell({ settings, children }: SiteShellProps) {
             </div>
             <p className="text-sm text-slate-400 max-w-md">{settings.tagline}</p>
             <p className="text-xs text-slate-500">{settings.registrationInfo}</p>
+
+            {/* Social Media Links (editable from /admin/) */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              {settings.facebookUrl && (
+                <a
+                  href={settings.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-blue-600 text-white flex items-center justify-center transition"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+              )}
+              {settings.instagramUrl && (
+                <a
+                  href={settings.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-pink-600 text-white flex items-center justify-center transition"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+              )}
+              {settings.youtubeUrl && (
+                <a
+                  href={settings.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-red-600 text-white flex items-center justify-center transition"
+                >
+                  <Youtube className="w-4 h-4" />
+                </a>
+              )}
+              {settings.linkedinUrl && (
+                <a
+                  href={settings.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="w-9 h-9 rounded-xl bg-slate-800 hover:bg-sky-600 text-white flex items-center justify-center transition"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+              )}
+            </div>
           </div>
 
           <div>
