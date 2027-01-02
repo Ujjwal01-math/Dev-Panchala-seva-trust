@@ -432,11 +432,11 @@
   },
   "bank_details": {
     "account_name": "Dev Panchala Sewa Trust J&K",
-    "account_number": "",
-    "upi_id": "",
-    "bank_name": "",
-    "ifsc_code": "",
-    "branch": "",
+    "account_number": "0087040100755366",
+    "upi_id": "6206259723@ibl",
+    "bank_name": "Jammu and Kashmir Bank",
+    "ifsc_code": "JAKAORAMBAN",
+    "branch": "Ramban",
     "qr_code_image": ""
   },
   "donate_page": {
